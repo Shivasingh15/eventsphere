@@ -1,6 +1,6 @@
+import uuid
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
-import uuid
 
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
@@ -217,7 +217,7 @@ def test_cancel_booking_restores_seats_and_prevents_double_cancel(
         headers=customer_headers,
     )
     assert double_cancel.status_code == 400
-    assert "already cancelled" in double_cancel.json()["detail"].lower()
+    assert "already been cancelled" in double_cancel.json()["detail"].lower()
 
 
 def test_cancel_other_users_booking_rejected_with_403(

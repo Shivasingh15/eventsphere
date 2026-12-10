@@ -1,7 +1,7 @@
+import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
-import uuid
 
 from sqlalchemy import func, select
 

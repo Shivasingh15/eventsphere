@@ -4,9 +4,16 @@ from decimal import Decimal
 
 from fastapi import APIRouter, Depends, Query, status
 
-from app.api.deps import get_current_user, get_event_service, require_admin
+from app.api.deps import (
+    get_booking_service,
+    get_current_user,
+    get_event_service,
+    require_admin,
+)
 from app.models.user import User
+from app.schemas.booking import AddSeatsRequest, BookingResponse, BookTicketsRequest
 from app.schemas.event import EventCreate, EventResponse, EventUpdate
+from app.services.booking_service import BookingService
 from app.services.event_service import EventService
 
 router = APIRouter(prefix="/api/events", tags=["Events"])
@@ -97,3 +104,35 @@ def delete_event(
     """Delete an event (Administrator only)."""
     event_service.delete_event(event_id)
     return {"message": "Event deleted successfully."}
+
+
+@router.post(
+    "/{event_id}/book",
+    response_model=BookingResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def book_event_tickets(
+    event_id: uuid.UUID,
+    payload: BookTicketsRequest,
+    current_user: User = Depends(get_current_user),
+    booking_service: BookingService = Depends(get_booking_service),
+) -> BookingResponse:
+    """Book one or more tickets for an upcoming event."""
+    booking = booking_service.book_tickets(
+        user=current_user,
+        event_id=event_id,
+        tickets=payload.tickets,
+    )
+    return BookingResponse.model_validate(booking)
+
+
+@router.post("/{event_id}/add-seats", response_model=EventResponse)
+def add_event_seats(
+    event_id: uuid.UUID,
+    payload: AddSeatsRequest,
+    _admin: User = Depends(require_admin),
+    booking_service: BookingService = Depends(get_booking_service),
+) -> EventResponse:
+    """Increase available seat capacity for an event (Administrator only)."""
+    event = booking_service.add_seats(event_id=event_id, seats=payload.seats)
+    return EventResponse.model_validate(event)
