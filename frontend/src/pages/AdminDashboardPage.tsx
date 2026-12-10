@@ -224,12 +224,12 @@ export function AdminDashboardPage() {
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
                 <tr>
-                  <th className="px-6 py-3.5">Event</th>
-                  <th className="px-6 py-3.5">Schedule & Venue</th>
-                  <th className="px-6 py-3.5">Price</th>
-                  <th className="px-6 py-3.5">Seats</th>
-                  <th className="px-6 py-3.5">Status</th>
-                  <th className="px-6 py-3.5 text-right">Actions</th>
+                  <th className="px-4 py-3.5">Event</th>
+                  <th className="px-4 py-3.5">Schedule & Venue</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Price</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Seats</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Status</th>
+                  <th className="whitespace-nowrap px-4 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -239,7 +239,7 @@ export function AdminDashboardPage() {
 
                   return (
                     <tr key={event.id} className="hover:bg-slate-50/80">
-                      <td className="px-6 py-4">
+                      <td className="min-w-[200px] px-4 py-4">
                         <p className="font-mono text-xs font-semibold text-[#6366F1]">
                           {event.event_code}
                         </p>
@@ -248,23 +248,23 @@ export function AdminDashboardPage() {
                           {event.category}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-slate-600">
-                        <p className="font-medium text-[#0F172A]">
+                      <td className="min-w-[170px] px-4 py-4 text-slate-600">
+                        <p className="whitespace-nowrap font-medium text-[#0F172A]">
                           {formatDateTime(event.date_time)}
                         </p>
                         <p className="text-xs text-slate-500">{event.venue}</p>
                       </td>
-                      <td className="px-6 py-4 font-bold text-[#0F172A]">
+                      <td className="whitespace-nowrap px-4 py-4 font-bold text-[#0F172A]">
                         {formatCurrency(event.ticket_price)}
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="whitespace-nowrap px-4 py-4">
                         <p className="font-semibold text-[#0F172A]">
                           {event.seats_available} / {event.total_seats}
                         </p>
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="whitespace-nowrap px-4 py-4">
                         <span
-                          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+                          className={`inline-block whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${
                             past
                               ? 'bg-slate-100 text-slate-600'
                               : soldOut
@@ -275,14 +275,14 @@ export function AdminDashboardPage() {
                           {past ? 'Past' : soldOut ? 'Sold Out' : 'Upcoming'}
                         </span>
                       </td>
-                      <td className="px-6 py-4">
-                        <div className="flex justify-end gap-2">
+                      <td className="whitespace-nowrap px-4 py-4">
+                        <div className="flex flex-nowrap justify-end gap-1.5">
                           <button
                             type="button"
                             onClick={() => setSeatsTarget(event)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
+                            className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
                           >
-                            <PlusCircle className="h-3.5 w-3.5" />
+                            <PlusCircle className="h-3.5 w-3.5 shrink-0" />
                             Add Seats
                           </button>
                           <button
@@ -292,17 +292,17 @@ export function AdminDashboardPage() {
                               setFormError(null)
                               setEventModalOpen(true)
                             }}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                            className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
                           >
-                            <Edit3 className="h-3.5 w-3.5" />
+                            <Edit3 className="h-3.5 w-3.5 shrink-0" />
                             Edit
                           </button>
                           <button
                             type="button"
                             onClick={() => setDeleteTarget(event)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                            className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
                           >
-                            <Trash2 className="h-3.5 w-3.5" />
+                            <Trash2 className="h-3.5 w-3.5 shrink-0" />
                             Delete
                           </button>
                         </div>

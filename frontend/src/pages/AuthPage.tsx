@@ -44,7 +44,7 @@ export function AuthPage() {
   }
 
   return (
-    <div className="grid min-h-screen grid-cols-1 bg-[#F8FAFC] lg:grid-cols-12">
+    <div className="grid min-h-screen w-full grid-cols-1 overflow-x-hidden bg-[#F8FAFC] lg:grid-cols-12">
       <div className="relative flex flex-col justify-between overflow-hidden bg-[#0F172A] p-8 text-white lg:col-span-6 lg:p-14">
         <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#6366F1]/25 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-[#8B5CF6]/20 blur-3xl" />
