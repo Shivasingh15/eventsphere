@@ -36,3 +36,9 @@ EventSphere uses **PostgreSQL 16** with **SQLAlchemy 2.0** and **Alembic** migra
 - `status` (`VARCHAR(20)`, NOT NULL — `confirmed` or `cancelled`)
 - `booked_at` (`TIMESTAMPTZ`, NOT NULL)
 - `cancelled_at` (`TIMESTAMPTZ`, NULLABLE)
+
+## Deletion & Inventory Integrity Policy
+
+- **Event Deletion Guard:** `EventService.delete_event` acquires a `FOR UPDATE` row lock on the event and rejects deletion with `409 Conflict` (`EVENT_HAS_CONFIRMED_BOOKINGS`) whenever at least one `confirmed` booking exists, preventing silent loss of active customer tickets.
+- **Database Cascade Behavior:** `bookings.event_id` retains `ON DELETE CASCADE` for events with zero confirmed bookings (allowing clean admin cleanup of unused or fully cancelled events).
+- **Inventory Consistency:** `EventService.update_event` acquires `SELECT ... FOR UPDATE` and recomputes `total_seats = confirmed_tickets + seats_available` whenever `seats_available` changes.

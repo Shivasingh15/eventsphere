@@ -15,7 +15,8 @@ EventSphere is a full-stack **Event Ticket Booking System** built with **Python 
 - **Strict Business Rule Guards:** Disables booking on sold-out or already-started events, rejects zero/negative/fractional/boolean ticket counts, prevents double cancellations, and restricts cancellations strictly to the booking owner before event start.
 
 ### Administrator Console
-- **Event Management CRUD:** Create, update, and delete events with case-insensitive unique `event_code` enforcement.
+- **Event Management CRUD:** Create, update, and delete events with case-insensitive unique `event_code` enforcement (including PostgreSQL `IntegrityError` -> `409 Conflict` race protection).
+- **Safe Deletion & Inventory Invariant:** Events with active confirmed bookings cannot be deleted (`409 Conflict`); admin seat updates lock the event row (`SELECT ... FOR UPDATE`) and keep `total_seats = confirmed_tickets + seats_available`.
 - **Capacity Management:** Add additional seats to existing events (`POST /api/events/:id/add-seats`).
 - **Operational Analytics:** Real-time KPIs (`total_events`, `upcoming_events`, `tickets_sold`, `total_revenue`, `total_seats_available`, `cancellation_rate`).
 
@@ -97,7 +98,8 @@ npm run dev
 ```
 Open http://localhost:5173 in your browser.
 
-### Demo Credentials (Created by `python -m app.seed`)
+### Demo Credentials (Development & Test Only)
+Demo accounts are created by `python -m app.seed`, which is restricted to `development`/`test` environments (`Settings` also enforces strong non-default `JWT_SECRET_KEY` and admin credentials in production):
 - **Customer:** `alex@eventsphere.io` / `Customer@123`
 - **Administrator:** `admin@eventsphere.io` / `Admin@12345`
 
@@ -111,7 +113,7 @@ cd backend
 pytest --cov=app --html=../reports/test-report.html --self-contained-html
 ruff check app tests alembic
 ```
-- **Observed Backend Result:** **54 passed** (unit, integration, and multi-threaded PostgreSQL concurrency tests) with **97% statement coverage**.
+- **Observed Backend Result:** **64 passed** (unit, integration, security/config, and multi-threaded PostgreSQL concurrency tests) with **97% statement coverage**.
 - **HTML Test Report:** [`reports/test-report.html`](reports/test-report.html)
 
 ### Frontend (Vitest + ESLint + TypeScript Build)
