@@ -27,6 +27,7 @@ services:
       postgres:
         condition: service_healthy
     environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-eventsphere}:${POSTGRES_PASSWORD:-eventsphere_secret}@postgres:5432/${POSTGRES_DB:-eventsphere}
       JWT_SECRET_KEY: ${JWT_SECRET_KEY:-eventsphere-docker-secret-key-change-in-prod}
       JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}

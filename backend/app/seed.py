@@ -14,6 +14,10 @@ from app.models.user import User, UserRole
 def seed_database(db: Session) -> None:
     """Idempotently seed demo admin, demo customer, and curated sample events."""
     settings = get_settings()
+    if not settings.is_development:
+        raise RuntimeError(
+            "Demo database seeding is restricted to development and test environments."
+        )
 
     admin_email = settings.seed_admin_email.strip().lower()
     if db.scalar(select(User).where(User.email == admin_email)) is None:
@@ -51,7 +55,7 @@ def seed_database(db: Session) -> None:
             "date_time": now + timedelta(days=14),
             "ticket_price": Decimal("2499.00"),
             "seats_available": 180,
-            "total_seats": 200,
+            "total_seats": 180,
         },
         {
             "event_code": "ESP-CONC-2027",
@@ -65,7 +69,7 @@ def seed_database(db: Session) -> None:
             "date_time": now + timedelta(days=21),
             "ticket_price": Decimal("1799.00"),
             "seats_available": 420,
-            "total_seats": 500,
+            "total_seats": 420,
         },
         {
             "event_code": "ESP-SPRT-2027",
@@ -79,7 +83,7 @@ def seed_database(db: Session) -> None:
             "date_time": now + timedelta(days=9),
             "ticket_price": Decimal("1250.00"),
             "seats_available": 42,
-            "total_seats": 300,
+            "total_seats": 42,
         },
         {
             "event_code": "ESP-THTR-2027",
@@ -93,7 +97,7 @@ def seed_database(db: Session) -> None:
             "date_time": now + timedelta(days=18),
             "ticket_price": Decimal("850.00"),
             "seats_available": 95,
-            "total_seats": 120,
+            "total_seats": 95,
         },
         {
             "event_code": "ESP-WORK-2027",

@@ -37,6 +37,26 @@ class BookingRepository:
         )
         return list(self.db.scalars(stmt).all())
 
+    def sum_confirmed_tickets_for_event(self, event_id: uuid.UUID) -> int:
+        """Return total confirmed tickets currently held for an event."""
+        total = self.db.scalar(
+            select(func.coalesce(func.sum(Booking.tickets), 0)).where(
+                Booking.event_id == event_id,
+                Booking.status == BookingStatus.CONFIRMED.value,
+            )
+        )
+        return int(total or 0)
+
+    def has_confirmed_bookings_for_event(self, event_id: uuid.UUID) -> bool:
+        """Return True if at least one confirmed booking exists for an event."""
+        count = self.db.scalar(
+            select(func.count(Booking.id)).where(
+                Booking.event_id == event_id,
+                Booking.status == BookingStatus.CONFIRMED.value,
+            )
+        )
+        return bool(count and count > 0)
+
     def create(
         self,
         *,

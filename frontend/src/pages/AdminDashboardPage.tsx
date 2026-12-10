@@ -340,7 +340,7 @@ export function AdminDashboardPage() {
         title="Delete event permanently?"
         description={
           deleteTarget
-            ? `Are you sure you want to delete "${deleteTarget.name}" (${deleteTarget.event_code})? Any linked booking records will also be removed.`
+            ? `Are you sure you want to delete "${deleteTarget.name}" (${deleteTarget.event_code})? Events with active confirmed bookings cannot be deleted.`
             : ''
         }
         confirmLabel="Delete Event"

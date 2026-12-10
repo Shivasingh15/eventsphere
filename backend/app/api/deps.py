@@ -22,8 +22,8 @@ def get_auth_service(db: Session = Depends(get_db)) -> AuthService:
 
 
 def get_event_service(db: Session = Depends(get_db)) -> EventService:
-    """Build EventService wired with a request-scoped EventRepository."""
-    return EventService(EventRepository(db))
+    """Build EventService wired with EventRepository and BookingRepository."""
+    return EventService(EventRepository(db), BookingRepository(db))
 
 
 def get_booking_service(db: Session = Depends(get_db)) -> BookingService:

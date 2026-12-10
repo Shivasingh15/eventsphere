@@ -1,5 +1,7 @@
 import uuid
 
+from sqlalchemy.exc import IntegrityError
+
 from app.core.exceptions import ConflictError, UnauthorizedError
 from app.core.security import (
     create_access_token,
@@ -26,13 +28,20 @@ class AuthService:
                 code="EMAIL_ALREADY_EXISTS",
             )
 
-        user = self.user_repo.create(
-            full_name=payload.full_name,
-            email=payload.email,
-            hashed_password=hash_password(payload.password),
-            # Public registration always creates customer accounts to prevent privilege escalation.
-            role=UserRole.CUSTOMER.value,
-        )
+        try:
+            user = self.user_repo.create(
+                full_name=payload.full_name,
+                email=payload.email,
+                hashed_password=hash_password(payload.password),
+                # Public registration always assigns customer role to prevent privilege escalation.
+                role=UserRole.CUSTOMER.value,
+            )
+        except IntegrityError as exc:
+            self.user_repo.db.rollback()
+            raise ConflictError(
+                "An account with this email already exists.",
+                code="EMAIL_ALREADY_EXISTS",
+            ) from exc
         return self._build_auth_response(user)
 
     def login(self, payload: LoginRequest) -> AuthResponse:

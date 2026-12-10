@@ -2,8 +2,11 @@ import uuid
 from datetime import UTC, datetime
 from decimal import Decimal
 
+from sqlalchemy.exc import IntegrityError
+
 from app.core.exceptions import ConflictError, NotFoundError
 from app.models.event import Event
+from app.repositories.booking_repository import BookingRepository
 from app.repositories.event_repository import EventRepository
 from app.schemas.event import EventCreate, EventUpdate
 
@@ -11,8 +14,13 @@ from app.schemas.event import EventCreate, EventUpdate
 class EventService:
     """Business logic for event catalog management and search."""
 
-    def __init__(self, event_repo: EventRepository) -> None:
+    def __init__(
+        self,
+        event_repo: EventRepository,
+        booking_repo: BookingRepository | None = None,
+    ) -> None:
         self.event_repo = event_repo
+        self.booking_repo = booking_repo or BookingRepository(event_repo.db)
 
     def create_event(self, payload: EventCreate) -> Event:
         existing = self.event_repo.get_by_code(payload.event_code)
@@ -21,16 +29,23 @@ class EventService:
                 f"An event with event code '{payload.event_code}' already exists.",
                 code="DUPLICATE_EVENT_CODE",
             )
-        return self.event_repo.create(
-            event_code=payload.event_code,
-            name=payload.name,
-            description=payload.description,
-            venue=payload.venue,
-            category=payload.category,
-            date_time=payload.date_time,
-            ticket_price=payload.ticket_price,
-            seats_available=payload.seats_available,
-        )
+        try:
+            return self.event_repo.create(
+                event_code=payload.event_code,
+                name=payload.name,
+                description=payload.description,
+                venue=payload.venue,
+                category=payload.category,
+                date_time=payload.date_time,
+                ticket_price=payload.ticket_price,
+                seats_available=payload.seats_available,
+            )
+        except IntegrityError as exc:
+            self.event_repo.db.rollback()
+            raise ConflictError(
+                f"An event with event code '{payload.event_code}' already exists.",
+                code="DUPLICATE_EVENT_CODE",
+            ) from exc
 
     def list_upcoming_events(self, include_past: bool = False) -> list[Event]:
         if include_past:
@@ -73,7 +88,10 @@ class EventService:
         return event
 
     def update_event(self, event_id: uuid.UUID, payload: EventUpdate) -> Event:
-        event = self.get_event(event_id)
+        event = self.event_repo.get_by_id_for_update(event_id)
+        if event is None:
+            raise NotFoundError("Event not found.", code="EVENT_NOT_FOUND")
+
         updates = payload.model_dump(exclude_unset=True)
 
         if "event_code" in updates and updates["event_code"] is not None:
@@ -88,14 +106,32 @@ class EventService:
             if value is not None:
                 setattr(event, field, value)
 
-        if event.seats_available > event.total_seats:
-            event.total_seats = event.seats_available
+        if "seats_available" in updates and updates["seats_available"] is not None:
+            confirmed_tickets = self.booking_repo.sum_confirmed_tickets_for_event(event.id)
+            event.total_seats = confirmed_tickets + event.seats_available
 
         event.updated_at = datetime.now(UTC)
-        return self.event_repo.save(event)
+        try:
+            return self.event_repo.save(event)
+        except IntegrityError as exc:
+            self.event_repo.db.rollback()
+            conflict_code = updates.get("event_code") or event.event_code
+            raise ConflictError(
+                f"An event with event code '{conflict_code}' already exists.",
+                code="DUPLICATE_EVENT_CODE",
+            ) from exc
 
     def delete_event(self, event_id: uuid.UUID) -> None:
-        event = self.get_event(event_id)
+        event = self.event_repo.get_by_id_for_update(event_id)
+        if event is None:
+            raise NotFoundError("Event not found.", code="EVENT_NOT_FOUND")
+
+        if self.booking_repo.has_confirmed_bookings_for_event(event.id):
+            raise ConflictError(
+                "Cannot delete an event with active confirmed bookings.",
+                code="EVENT_HAS_CONFIRMED_BOOKINGS",
+            )
+
         self.event_repo.delete(event)
 
 
