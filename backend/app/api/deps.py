@@ -5,8 +5,10 @@ from sqlalchemy.orm import Session
 from app.core.exceptions import ForbiddenError, UnauthorizedError
 from app.database.session import get_db
 from app.models.user import User, UserRole
+from app.repositories.event_repository import EventRepository
 from app.repositories.user_repository import UserRepository
 from app.services.auth_service import AuthService
+from app.services.event_service import EventService
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -14,6 +16,11 @@ bearer_scheme = HTTPBearer(auto_error=False)
 def get_auth_service(db: Session = Depends(get_db)) -> AuthService:
     """Build AuthService wired with a request-scoped UserRepository."""
     return AuthService(UserRepository(db))
+
+
+def get_event_service(db: Session = Depends(get_db)) -> EventService:
+    """Build EventService wired with a request-scoped EventRepository."""
+    return EventService(EventRepository(db))
 
 
 def get_current_user(
