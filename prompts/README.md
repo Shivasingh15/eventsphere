@@ -1,6 +1,11 @@
 # AI Conversation History (`prompts/`)
 
-Per the Incubyte assessment AI Usage Policy, this directory contains the **raw, unedited, unsummarized** AI conversation logs used during the EventSphere assessment:
+Per the Incubyte assessment AI Usage Policy, this directory preserves the **raw, unedited, unsummarized** AI conversations used during the EventSphere assessment.
 
-- `antigravity-session.jsonl`: Raw JSONL transcript from the Antigravity (Gemini) development session (with only local machine filesystem home path prefixes redacted).
-- If additional planning sessions (such as ChatGPT planning threads) were used prior to coding, add the raw exported `.md` / `.json` / `.txt` transcript or public share link here before final submission.
+## ChatGPT (Planning & Architecture)
+- **Purpose:** Assessment analysis, technology selection, system architecture, database design, feature planning, testing strategy, and TDD workflow.
+- **Complete conversation:** https://chatgpt.com/share/6b1af483-c23c-83ee-be6d-af8d761765d3
+
+## Google Antigravity / Gemini (Implementation, TDD & Verification)
+- **Purpose:** End-to-end TDD implementation (Red-Green-Refactor), PostgreSQL concurrency testing, React + Tailwind UI development, live browser verification, and documentation.
+- **Complete session history:** [`antigravity-session.jsonl`](antigravity-session.jsonl) *(raw JSONL transcript with only local machine filesystem home path prefixes redacted)*
