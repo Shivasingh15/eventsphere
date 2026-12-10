@@ -2,6 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.api.auth import router as auth_router
 from app.core.config import get_settings
 from app.core.exceptions import AppError
 
@@ -33,6 +34,8 @@ def create_app() -> FastAPI:
     @application.get("/health", tags=["Health"])
     def health_check() -> dict[str, str]:
         return {"status": "ok", "service": "eventsphere-api"}
+
+    application.include_router(auth_router)
 
     return application
 

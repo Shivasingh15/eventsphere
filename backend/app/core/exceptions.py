@@ -4,7 +4,12 @@ class AppError(Exception):
     status_code: int = 400
     code: str = "BAD_REQUEST"
 
-    def __init__(self, detail: str, status_code: int | None = None, code: str | None = None) -> None:
+    def __init__(
+        self,
+        detail: str,
+        status_code: int | None = None,
+        code: str | None = None,
+    ) -> None:
         self.detail = detail
         if status_code is not None:
             self.status_code = status_code
