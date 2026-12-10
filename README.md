@@ -128,7 +128,7 @@ npm run build
 ## My AI Usage
 
 ### AI Tools Used
-- **ChatGPT:** Used during the initial architecture & specification planning phase to structure the layered folder layout, review REST endpoint coverage against the kata brief, and define the visual color palette (`#0F172A`, `#6366F1`, `#8B5CF6`, `#10B981`, `#F8FAFC`).
+- **ChatGPT:** Used during the initial architecture & specification planning phase (and final submission review) to structure the layered folder layout, review REST endpoint coverage against the kata brief, and define the visual color palette (`#0F172A`, `#6366F1`, `#8B5CF6`, `#10B981`, `#F8FAFC`).
 - **Antigravity (Gemini):** Used inside the IDE as a pair-programming assistant throughout implementation, TDD test authoring, Alembic setup, frontend component creation, browser verification, and refactoring.
 
 ### How AI Was Used
@@ -139,4 +139,6 @@ npm run build
 ### Manual Verification & Impact Reflection
 - Every generated endpoint, business rule, migration, and UI interaction was verified by running real `pytest` tests against PostgreSQL 16, `vitest` component tests, `ruff`/`eslint` linters, and live end-to-end browser walkthroughs.
 - AI significantly compressed boilerplate and test-setup time while keeping quality high, because strict Red-Green-Refactor discipline ensured every behavior was proven by automated tests rather than assumed.
-- Raw AI session transcripts are preserved in [`prompts/`](prompts/).
+- Raw, unedited AI session transcripts are preserved in [`prompts/`](prompts/):
+  - [`prompts/chatgpt-review.txt`](prompts/chatgpt-review.txt) — Complete ChatGPT planning and review conversation
+  - [`prompts/antigravity-session.jsonl`](prompts/antigravity-session.jsonl) — Complete Antigravity (Gemini) development session log

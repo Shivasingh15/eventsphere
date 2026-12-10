@@ -1,0 +1,4122 @@
+
+
+Event Ticket Booking System Incubyte Assessment(1).pdf
+PDF
+I have received an assessment for the Software Craftsperson Apprenticeship at Incubyte. I am attaching the official Job Description and Event Ticket Booking System Assessment PDF.
+
+Read both PDFs carefully, understand every requirement, and walk me through the complete assessment.
+
+I have chosen Python for the backend. I want to build a professional full-stack application named EventSphere – Event Ticket Booking System.
+
+
+My preferred technology stack is:
+
+Python and FastAPI
+React, TypeScript and Vite
+Tailwind CSS
+PostgreSQL
+SQLAlchemy and Alembic
+JWT authentication and password hashing
+Pytest, HTTPX and Pytest-cov
+Vitest and React Testing Library
+Docker and Docker Compose
+GitHub Actions
+Render and Vercel for optional deployment
+Provide a complete, detailed project implementation blueprint covering:
+
+Assessment analysis and mandatory requirements.
+Project objective and technology stack justification.
+Complete system architecture and request flow.
+Clean, modular backend architecture following SOLID principles.
+Database schema, relationships, constraints and indexes.
+All mandatory REST API endpoints with request and response formats.
+User authentication and role-based authorization.
+Customer dashboard and admin dashboard.
+Event discovery, search, filtering and management.
+Ticket booking and cancellation workflows.
+PostgreSQL row-level locking using SELECT FOR UPDATE to prevent concurrent overbooking.
+Atomic database transactions and historical ticket price preservation.
+All mandatory business rules, validations and edge cases.
+Professional, modern and responsive frontend design.
+Complete project folder structure.
+Test-Driven Development using genuine Red-Green-Refactor cycles.
+Backend, frontend, integration, security and concurrency testing strategies.
+Git commit strategy and mandatory AI co-authorship.
+Docker configuration and GitHub Actions CI.
+README documentation, screenshots and test reports.
+Mandatory My AI Usage documentation and raw AI conversation history.
+Optional live deployment.
+Final assessment compliance and submission checklist.
+Interview preparation and architectural decisions that I should be able to explain.
+Clearly distinguish mandatory assessment requirements from optional enhancements. Prioritize correctness, maintainability, security, meaningful automated testing and software craftsmanship.
+
+
+Do not invent test results, coverage percentages or completed implementation claims. The blueprint should be detailed enough to guide development and technical verification using Google Antigravity.
+
+
+This is a consolidated planning and review session for my Incubyte assessment. Preserve the assessment's original requirements and AI transparency policy.
+
+EventSphere – Event Ticket Booking System
+Incubyte Software Craftsperson Apprenticeship Assessment
+
+Complete implementation blueprint, system architecture, TDD strategy, AI-assisted development workflow and submission guide.
+
+The objective is to build EventSphere as a reliable, maintainable, tested full-stack application that demonstrates software craftsmanship rather than simply delivering a working website.
+
+I have reviewed the four-page Event Ticket Booking System assessment PDF. The proposed technology stack is compatible with the assessment requirements.
+
+Source limitation: The assessment PDF is attached, but the separate official Job Description PDF is not present in this conversation. Therefore, this blueprint follows the official assessment document without assuming any additional requirements from the JD.
+
+Throughout this blueprint, requirements are classified as:
+
+Mandatory: Explicitly required by Incubyte.
+
+Recommended: Engineering decisions that improve correctness, security, maintainability or verification.
+
+Optional: Enhancements that can be implemented after the core requirements are satisfied.
+
+This is a planning document. No implementation completion, successful test execution, coverage percentage or deployment success is being claimed.
+
+1. Official assessment analysis
+Incubyte describes this assessment as a TDD Kata: Event Ticket Booking System. It evaluates API development, database management, frontend implementation, testing and modern development workflows, including responsible AI usage. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+1.1 Mandatory functional requirements
+Requirement
+
+Classification
+
+RESTful backend using an approved language/framework
+
+Mandatory
+
+Persistent database
+
+Mandatory
+
+User registration and login
+
+Mandatory
+
+Token-based authentication
+
+Mandatory
+
+Protected event endpoints
+
+Mandatory
+
+Admin-only event creation, updating and deletion
+
+Mandatory
+
+Upcoming event listing
+
+Mandatory
+
+Event search and filtering
+
+Mandatory
+
+Ticket booking
+
+Mandatory
+
+Admin-only addition of seats
+
+Mandatory
+
+Personal booking history
+
+Mandatory
+
+Booking cancellation
+
+Mandatory
+
+React SPA
+
+Mandatory
+
+HTML5, CSS3 and Tailwind CSS
+
+Mandatory
+
+Responsive and visually appealing interface
+
+Mandatory
+
+Python with FastAPI is explicitly permitted. An in-memory database is not sufficient. All specified event and booking endpoints must be protected. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+1.2 Mandatory development and submission requirements
+Requirement
+
+Classification
+
+Test-Driven Development
+
+Mandatory
+
+Visible Red-Green-Refactor commit history
+
+Mandatory
+
+Meaningful automated tests
+
+Mandatory
+
+High test coverage as a goal
+
+Mandatory expectation
+
+Clean code and SOLID principles
+
+Mandatory
+
+Frequent descriptive Git commits
+
+Mandatory
+
+AI co-authorship on every AI-assisted commit
+
+Mandatory
+
+README section titled "My AI Usage"
+
+Mandatory
+
+Complete raw AI conversation history
+
+Mandatory
+
+Root-level prompts/ directory
+
+Mandatory
+
+Fresh Git repository
+
+Mandatory
+
+First commit dated after receiving assessment
+
+Mandatory
+
+Actual test report
+
+Mandatory
+
+Final application screenshots
+
+Mandatory
+
+Public repository or Git bundle
+
+Mandatory
+
+Live deployment
+
+Optional — brownie points
+
+The assessment does not specify a numerical minimum test coverage percentage. It expects meaningful tests and high coverage, particularly around backend logic. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+1.3 Recommended engineering enhancements
+The following are not explicitly prescribed by Incubyte, but are appropriate choices for EventSphere.
+
+Enhancement
+
+Purpose
+
+PostgreSQL row-level locking
+
+Prevent concurrent overbooking
+
+Atomic database transactions
+
+Preserve booking consistency
+
+Historical ticket price snapshot
+
+Preserve original booking amounts
+
+Alembic migrations
+
+Reproducible database schema
+
+Docker Compose
+
+Simplified local setup
+
+GitHub Actions
+
+Automated verification
+
+TypeScript
+
+Frontend type safety
+
+Integration and concurrency tests
+
+Verify real database behavior
+
+OpenAPI documentation
+
+API usability
+
+Structured error responses
+
+Consistent client-side error handling
+
+Avoid unnecessary microservices, payment gateways, Kafka, Kubernetes or complex distributed architectures. A well-designed modular monolith is sufficient for this assessment.
+
+2. Project objective and technology stack
+2.1 Project overview
+Project name: EventSphere
+
+Project type: Full-stack event discovery and ticket booking platform.
+
+Architecture: Modular monolith with a separate React frontend and PostgreSQL database.
+
+User roles: Customer and Administrator.
+
+Customers can discover upcoming events, search and filter them, book tickets, view their bookings and cancel eligible reservations.
+
+Administrators can create events, modify event details, delete events and increase available seating capacity.
+
+The system should guarantee that invalid bookings never modify inventory, concurrent requests cannot oversell an event, and historical booking prices remain unchanged.
+
+2.2 Technology stack
+Layer
+
+Technology
+
+Justification
+
+Backend language
+
+Python
+
+Readability and maintainability
+
+Backend framework
+
+FastAPI
+
+Validation, REST APIs and OpenAPI
+
+Validation
+
+Pydantic
+
+Typed request and response schemas
+
+Frontend
+
+React
+
+Component-based SPA
+
+Frontend language
+
+TypeScript
+
+Compile-time type checking
+
+Build tool
+
+Vite
+
+Fast development and builds
+
+Styling
+
+Tailwind CSS
+
+Responsive and consistent UI
+
+Routing
+
+React Router
+
+Protected and role-specific routes
+
+Database
+
+PostgreSQL
+
+Transactions, constraints and row locks
+
+ORM
+
+SQLAlchemy 2.x
+
+Explicit persistence and transaction handling
+
+Migrations
+
+Alembic
+
+Database schema versioning
+
+Authentication
+
+JWT
+
+Token-based API authentication
+
+Password hashing
+
+Argon2id
+
+Secure password storage
+
+Backend testing
+
+Pytest
+
+Unit and integration testing
+
+API testing
+
+HTTPX
+
+HTTP-level verification
+
+Coverage
+
+Pytest-cov
+
+Actual coverage reporting
+
+Frontend testing
+
+Vitest
+
+Component and utility testing
+
+UI testing
+
+React Testing Library
+
+User-focused behavior tests
+
+Containerization
+
+Docker
+
+Reproducible environments
+
+Orchestration
+
+Docker Compose
+
+Local multi-container setup
+
+CI
+
+GitHub Actions
+
+Automated tests and builds
+
+Deployment
+
+Render and Vercel
+
+Optional live demonstration
+
+Use Python 3.12 or another supported, compatible version. Pin compatible dependency versions in the repository rather than relying on unbounded latest versions.
+
+3. Complete system architecture
+3.1 High-level architecture
+
+Modular monolith architecture with clear presentation, application and persistence boundaries.
+3.2 Request flow
+Consider a customer booking two tickets.
+
+The customer selects an event and enters the ticket quantity.
+
+React sends a POST request with the JWT access token.
+
+FastAPI validates the token and request body.
+
+The booking router invokes the booking service.
+
+The service opens a database transaction.
+
+The event repository retrieves the event using a row-level lock.
+
+The service validates the event date and available seats.
+
+The service calculates the total price.
+
+Available seats are decreased and a booking record is created.
+
+PostgreSQL commits both changes atomically.
+
+FastAPI returns the confirmed booking.
+
+React refreshes the event inventory and booking history.
+
+If any database operation fails, the transaction rolls back and the inventory remains unchanged.
+
+3.3 Architectural principles
+Use a synchronous SQLAlchemy session with synchronous FastAPI route handlers for a straightforward initial implementation. Avoid mixing blocking database operations into asynchronous handlers.
+
+The application should have:
+
+One database session per request.
+
+Explicit service-level transaction boundaries.
+
+Dependency injection for services and repositories.
+
+Centralized authentication and authorization.
+
+Centralized exception handling.
+
+Separate database models and API schemas.
+
+UTC-based date and time handling.
+
+Decimal-based monetary calculations.
+
+4. Clean backend architecture and SOLID principles
+4.1 Layer responsibilities
+Layer
+
+Responsibility
+
+Routers
+
+HTTP requests, status codes and response schemas
+
+Services
+
+Business logic and transaction coordination
+
+Repositories
+
+Database queries and persistence
+
+Models
+
+SQLAlchemy table definitions
+
+Schemas
+
+Pydantic request and response validation
+
+Dependencies
+
+Session, current user and role injection
+
+Security
+
+Password hashing and JWT handling
+
+Core
+
+Configuration, errors and application settings
+
+Tests
+
+Independent verification of application behavior
+
+The booking router should not contain SQL queries, price calculations or seat inventory rules.
+
+The repository should not decide whether a customer is allowed to cancel a booking.
+
+These responsibilities belong in the service layer.
+
+4.2 SOLID implementation
+Principle
+
+Application in EventSphere
+
+Single Responsibility
+
+Auth, event and booking services have separate responsibilities
+
+Open/Closed
+
+New search filters can be introduced without rewriting booking logic
+
+Liskov Substitution
+
+Repository implementations follow consistent behavioral contracts
+
+Interface Segregation
+
+Services depend only on repository operations they require
+
+Dependency Inversion
+
+Business services receive dependencies rather than constructing infrastructure directly
+
+Use abstractions where they improve testability. Avoid creating unnecessary interfaces, factories and design patterns for every small class.
+
+5. Database design
+Use three primary tables: users, events and bookings.
+
+5.1 Entity relationship diagram
+
+PK = primary key · FK = foreign key · UQ = unique constraint. One user and one event can each have multiple bookings.
+5.2 Users table
+Column
+
+Type
+
+Constraint
+
+id
+
+UUID
+
+Primary key
+
+name
+
+VARCHAR(100)
+
+Not null
+
+email
+
+VARCHAR(254)
+
+Unique, not null
+
+password_hash
+
+TEXT
+
+Not null
+
+role
+
+VARCHAR(20)
+
+Customer or admin
+
+created_at
+
+TIMESTAMPTZ
+
+Not null
+
+Normalize email addresses consistently before storage and authentication.
+
+Public registration must always create a customer account. A user must never be able to assign themselves the admin role.
+
+5.3 Events table
+Column
+
+Type
+
+Constraint
+
+id
+
+UUID
+
+Primary key
+
+event_code
+
+VARCHAR(50)
+
+Unique, not null
+
+name
+
+VARCHAR(150)
+
+Not null
+
+venue
+
+VARCHAR(200)
+
+Not null
+
+category
+
+VARCHAR(50)
+
+Not null
+
+description
+
+TEXT
+
+Optional
+
+starts_at
+
+TIMESTAMPTZ
+
+Not null
+
+ticket_price
+
+NUMERIC(12,2)
+
+Non-negative
+
+seats_available
+
+INTEGER
+
+Non-negative
+
+total_capacity
+
+INTEGER
+
+Non-negative
+
+created_at
+
+TIMESTAMPTZ
+
+Not null
+
+updated_at
+
+TIMESTAMPTZ
+
+Not null
+
+deleted_at
+
+TIMESTAMPTZ
+
+Nullable
+
+The assessment requires a unique ID, event code, name, venue, category, date and time, ticket price and available seats. The additional fields are recommended design choices. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+Database constraints:
+
+UNIQUE (event_code)
+
+CHECK (ticket_price >= 0)
+
+CHECK (seats_available >= 0)
+
+CHECK (total_capacity >= 0)
+
+CHECK (seats_available <= total_capacity)
+
+Normalize event codes, for example by trimming whitespace and converting to uppercase.
+
+5.4 Bookings table
+Column
+
+Type
+
+Constraint
+
+id
+
+UUID
+
+Primary key
+
+user_id
+
+UUID
+
+Foreign key to users
+
+event_id
+
+UUID
+
+Foreign key to events
+
+tickets
+
+INTEGER
+
+At least 1
+
+unit_price_at_booking
+
+NUMERIC(12,2)
+
+Non-negative
+
+total_price
+
+NUMERIC(22,2)
+
+Non-negative
+
+status
+
+VARCHAR(20)
+
+Confirmed or cancelled
+
+booked_at
+
+TIMESTAMPTZ
+
+Not null
+
+cancelled_at
+
+TIMESTAMPTZ
+
+Nullable
+
+Additional constraints:
+
+CHECK (tickets >= 1)
+
+CHECK (unit_price_at_booking >= 0)
+
+CHECK (total_price = tickets * unit_price_at_booking)
+
+CHECK (status IN ('confirmed', 'cancelled'))
+
+CHECK (
+    (status = 'confirmed' AND cancelled_at IS NULL)
+    OR
+    (status = 'cancelled' AND cancelled_at IS NOT NULL)
+)
+
+Use restrictive foreign-key deletion behavior to avoid accidentally removing historical bookings.
+
+5.5 Database indexes
+Index
+
+Purpose
+
+Unique users.email
+
+Login and duplicate prevention
+
+Unique events.event_code
+
+Event identity validation
+
+events.starts_at
+
+Upcoming event discovery
+
+events.category, starts_at
+
+Category and date filtering
+
+events.ticket_price
+
+Price range filtering
+
+bookings.user_id, booked_at
+
+Personal booking history
+
+bookings.event_id
+
+Event booking lookup
+
+For a small assessment application, case-insensitive substring searches using ILIKE are sufficient.
+
+PostgreSQL trigram indexes can be considered later if name or venue searches become expensive.
+
+5.6 Inventory invariant
+The following relationship should hold for each event:
+
+Available seats
+=
+Total capacity
+−
+Confirmed tickets
+Available seats=Total capacity−Confirmed tickets
+Cancelled bookings must not contribute to confirmed ticket totals.
+
+This invariant should be verified through automated integration tests.
+
+6. Complete REST API specification
+The official assessment specifies eleven mandatory endpoints. Preserve their paths and HTTP methods exactly. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+6.1 Endpoint summary
+Method
+
+Endpoint
+
+Access
+
+POST
+
+/api/auth/register
+
+Public
+
+POST
+
+/api/auth/login
+
+Public
+
+POST
+
+/api/events
+
+Admin
+
+GET
+
+/api/events
+
+Authenticated
+
+GET
+
+/api/events/search
+
+Authenticated
+
+PUT
+
+/api/events/:id
+
+Admin
+
+DELETE
+
+/api/events/:id
+
+Admin
+
+POST
+
+/api/events/:id/book
+
+Authenticated
+
+POST
+
+/api/events/:id/add-seats
+
+Admin
+
+GET
+
+/api/bookings/me
+
+Authenticated
+
+POST
+
+/api/bookings/:id/cancel
+
+Booking owner
+
+In FastAPI, use {id} for path parameters instead of the documentation's :id notation.
+
+The assessment does not prescribe exact JSON field naming or HTTP error codes. The following contracts are proposed implementation decisions.
+
+6.2 Register user
+POST /api/auth/register
+
+Request:
+
+{
+  "name": "Demo Customer",
+  "email": "customer@example.com",
+  "password": "ExamplePassword123!"
+}
+
+Response — 201 Created:
+
+{
+  "id": "user-uuid",
+  "name": "Demo Customer",
+  "email": "customer@example.com",
+  "role": "customer"
+}
+
+Validate email, password length, required fields and duplicate accounts. Never return the password hash.
+
+6.3 Login
+POST /api/auth/login
+
+Request:
+
+{
+  "email": "customer@example.com",
+  "password": "ExamplePassword123!"
+}
+
+Response — 200 OK:
+
+{
+  "access_token": "<signed-jwt>",
+  "token_type": "bearer",
+  "expires_in": 1800,
+  "user": {
+    "id": "user-uuid",
+    "name": "Demo Customer",
+    "role": "customer"
+  }
+}
+
+Protected requests include:
+
+Authorization: Bearer <access_token>
+6.4 Create event
+POST /api/events
+
+Admin only.
+
+{
+  "event_code": "TECH-2027-001",
+  "name": "Future Technology Summit",
+  "venue": "Bengaluru Convention Centre",
+  "category": "conference",
+  "description": "A technology and innovation conference.",
+  "starts_at": "2027-02-15T10:00:00+05:30",
+  "ticket_price": "499.00",
+  "seats_available": 100
+}
+
+Response — 201 Created:
+
+{
+  "id": "event-uuid",
+  "event_code": "TECH-2027-001",
+  "name": "Future Technology Summit",
+  "venue": "Bengaluru Convention Centre",
+  "category": "conference",
+  "description": "A technology and innovation conference.",
+  "starts_at": "2027-02-15T04:30:00Z",
+  "ticket_price": "499.00",
+  "seats_available": 100,
+  "total_capacity": 100
+}
+
+Reject duplicate event codes with a clear error.
+
+6.5 List upcoming events
+GET /api/events
+
+Response — 200 OK:
+
+{
+  "items": [
+    {
+      "id": "event-uuid",
+      "event_code": "TECH-2027-001",
+      "name": "Future Technology Summit",
+      "venue": "Bengaluru Convention Centre",
+      "category": "conference",
+      "starts_at": "2027-02-15T04:30:00Z",
+      "ticket_price": "499.00",
+      "seats_available": 100
+    }
+  ],
+  "total": 1
+}
+
+Return upcoming, non-deleted events ordered by start time.
+
+Sold-out upcoming events should remain visible.
+
+6.6 Search events
+GET /api/events/search
+
+Example:
+
+GET /api/events/search?name=technology&category=conference&min_price=100&max_price=1000
+Supported parameters:
+
+Parameter
+
+Behavior
+
+name
+
+Case-insensitive partial match
+
+venue
+
+Case-insensitive partial match
+
+category
+
+Normalized category match
+
+date_from
+
+Inclusive lower datetime bound
+
+date_to
+
+Inclusive upper datetime bound
+
+min_price
+
+Inclusive minimum price
+
+max_price
+
+Inclusive maximum price
+
+limit
+
+Optional pagination size
+
+offset
+
+Optional pagination offset
+
+Combine supplied filters using AND conditions.
+
+Reject reversed date ranges and reversed price ranges.
+
+Return the same response structure as the upcoming events endpoint.
+
+6.7 Update event
+PUT /api/events/:id
+
+Admin only.
+
+{
+  "event_code": "TECH-2027-001",
+  "name": "Future Technology Summit 2027",
+  "venue": "Bengaluru Convention Centre",
+  "category": "conference",
+  "description": "Updated event description.",
+  "starts_at": "2027-02-15T10:00:00+05:30",
+  "ticket_price": "599.00"
+}
+
+Response — 200 OK, containing the updated event representation.
+
+Keep inventory modification separate from event metadata updates. Use the add-seats endpoint to increase capacity.
+
+Updating a ticket price must not change existing booking prices.
+
+6.8 Delete event
+DELETE /api/events/:id
+
+Admin only.
+
+Response — 204 No Content.
+
+Recommended deletion policy:
+
+Use soft deletion to preserve historical bookings. Reject deletion when an event still has confirmed bookings, returning 409 Conflict.
+
+This is a proposed policy because the assessment does not specify how deletion should interact with existing bookings. Document and test it explicitly.
+
+6.9 Book tickets
+POST /api/events/:id/book
+
+Request:
+
+{
+  "tickets": 2
+}
+
+Response — 201 Created:
+
+{
+  "id": "booking-uuid",
+  "event_id": "event-uuid",
+  "user_id": "user-uuid",
+  "tickets": 2,
+  "unit_price_at_booking": "499.00",
+  "total_price": "998.00",
+  "status": "confirmed",
+  "booked_at": "2026-12-11T10:00:00Z",
+  "seats_available": 98
+}
+
+The server must calculate the price and obtain the user ID from authentication. Never trust these values from the request body.
+
+6.10 Add seats
+POST /api/events/:id/add-seats
+
+Admin only.
+
+{
+  "seats": 50
+}
+
+Response — 200 OK:
+
+{
+  "event_id": "event-uuid",
+  "seats_added": 50,
+  "seats_available": 148,
+  "total_capacity": 150
+}
+
+Both total capacity and available seats increase by the same amount.
+
+6.11 My bookings
+GET /api/bookings/me
+
+Response — 200 OK:
+
+{
+  "items": [
+    {
+      "id": "booking-uuid",
+      "event": {
+        "id": "event-uuid",
+        "name": "Future Technology Summit",
+        "venue": "Bengaluru Convention Centre",
+        "starts_at": "2027-02-15T04:30:00Z"
+      },
+      "tickets": 2,
+      "unit_price_at_booking": "499.00",
+      "total_price": "998.00",
+      "status": "confirmed",
+      "booked_at": "2026-12-11T10:00:00Z",
+      "can_cancel": true
+    }
+  ],
+  "total": 1
+}
+
+Return only bookings belonging to the authenticated user.
+
+6.12 Cancel booking
+POST /api/bookings/:id/cancel
+
+No request body is necessary.
+
+Response — 200 OK:
+
+{
+  "id": "booking-uuid",
+  "status": "cancelled",
+  "tickets": 2,
+  "cancelled_at": "2026-12-11T11:00:00Z",
+  "seats_available": 150
+}
+
+Cancellation changes the booking status and restores seats within a single database transaction.
+
+6.13 Error response format
+Use a consistent error structure.
+
+{
+  "error": {
+    "code": "INSUFFICIENT_SEATS",
+    "message": "Only 3 tickets are currently available."
+  }
+}
+
+HTTP status
+
+Meaning
+
+400
+
+Invalid business operation
+
+401
+
+Missing, expired or invalid authentication
+
+403
+
+Insufficient permissions
+
+404
+
+Resource not found
+
+409
+
+Duplicate code or conflicting resource state
+
+422
+
+Invalid request data
+
+500
+
+Unexpected server error
+
+Customize FastAPI validation error handling if necessary to maintain a consistent error envelope.
+
+7. Authentication and role-based authorization
+7.1 Authentication workflow
+
+7.2 Password security
+Use pwdlib with Argon2 support.
+
+from pwdlib import PasswordHash
+
+password_hasher = PasswordHash.recommended()
+
+
+def hash_password(password: str) -> str:
+    return password_hasher.hash(password)
+
+
+def verify_password(password: str, hashed: str) -> bool:
+    return password_hasher.verify(password, hashed)
+
+Recommended password policy:
+
+Minimum eight characters.
+
+Reasonable maximum length, such as 128 characters.
+
+Never store plaintext passwords.
+
+Never log passwords or authentication tokens.
+
+Return a generic error for incorrect login credentials.
+
+Apply login rate limiting where practical.
+
+7.3 JWT implementation
+Use PyJWT and a strong environment-configured signing secret.
+
+Example JWT payload:
+
+{
+  "sub": "user-uuid",
+  "iat": 1796947200,
+  "exp": 1796949000,
+  "iss": "eventsphere-api",
+  "aud": "eventsphere-web"
+}
+
+These timestamps are illustrative.
+
+Validate the signature, permitted algorithm, expiry, issuer, audience and subject. Retrieve the current user from the database to determine their actual role.
+
+Recommended access token lifetime: 30 minutes.
+
+For the initial implementation, keep the token in frontend memory and require login again after a full page reload. Persistent sessions using secure HttpOnly cookies and refresh tokens can be implemented later, with appropriate CSRF protection.
+
+7.4 Authorization matrix
+Operation
+
+Guest
+
+Customer
+
+Admin
+
+Register
+
+Yes
+
+Yes
+
+Yes
+
+Login
+
+Yes
+
+Yes
+
+Yes
+
+View events
+
+No
+
+Yes
+
+Yes
+
+Search events
+
+No
+
+Yes
+
+Yes
+
+Book tickets
+
+No
+
+Yes
+
+Yes
+
+View own bookings
+
+No
+
+Yes
+
+Yes
+
+Cancel own booking
+
+No
+
+Yes
+
+Yes
+
+Cancel another user's booking
+
+No
+
+No
+
+No
+
+Create event
+
+No
+
+No
+
+Yes
+
+Update event
+
+No
+
+No
+
+Yes
+
+Delete event
+
+No
+
+No
+
+Yes
+
+Add seats
+
+No
+
+No
+
+Yes
+
+Frontend route protection improves user experience, but backend authorization is the actual security boundary.
+
+7.5 Admin account creation
+Do not expose a public admin registration endpoint.
+
+Provide a command such as:
+
+python -m app.scripts.create_admin
+
+The script should securely accept credentials, hash the password and create an admin account.
+
+Never commit real admin credentials to GitHub.
+
+8. Customer and administrator dashboards
+8.1 Customer dashboard
+The customer dashboard should include:
+
+Navigation with EventSphere branding.
+
+Discover Events and My Bookings links.
+
+Upcoming events section.
+
+Search bar and category filters.
+
+Date and price range filters.
+
+Responsive event cards.
+
+Available seats and ticket price.
+
+Booking confirmation dialog.
+
+Loading, empty and error states.
+
+Profile information and logout.
+
+Each event card should display its name, venue, category, date, time, ticket price, available seats and booking button.
+
+8.2 My Bookings page
+Display confirmed and cancelled bookings.
+
+Information
+
+Required behavior
+
+Event name
+
+Display associated event
+
+Venue
+
+Display event location
+
+Event date
+
+Display local date and time
+
+Booking ID
+
+Unique reservation reference
+
+Tickets
+
+Original quantity
+
+Total price
+
+Historical booking amount
+
+Status
+
+Confirmed or cancelled
+
+Cancel button
+
+Available only before event starts and while confirmed
+
+Do not remove cancelled bookings from history.
+
+8.3 Administrator dashboard
+Provide a separate admin workspace containing event management functionality.
+
+Recommended dashboard metrics:
+
+Upcoming events.
+
+Available seats across upcoming events.
+
+Sold-out upcoming events.
+
+Number of listed events.
+
+These can be derived from existing event data if the full dataset is loaded. Global booking analytics would require additional API functionality and are optional.
+
+Admin event management should provide a table containing event code, name, category, date, price, available seats and action buttons.
+
+Required actions:
+
+Action
+
+Interface
+
+Create event
+
+Form or modal
+
+Edit event
+
+Prepopulated form
+
+Delete event
+
+Confirmation dialog
+
+Add seats
+
+Positive integer input
+
+An optional protected GET /api/admin/events endpoint can support management of past events as well as upcoming ones.
+
+9. Event discovery, search and filtering
+9.1 Search implementation
+Build the SQLAlchemy query dynamically based on supplied filters.
+
+statement = select(Event).where(
+    Event.deleted_at.is_(None),
+    Event.starts_at > now,
+)
+
+if filters.name:
+    statement = statement.where(
+        Event.name.ilike(f"%{filters.name}%")
+    )
+
+if filters.venue:
+    statement = statement.where(
+        Event.venue.ilike(f"%{filters.venue}%")
+    )
+
+if filters.category:
+    statement = statement.where(
+        Event.category == filters.category
+    )
+
+if filters.min_price is not None:
+    statement = statement.where(
+        Event.ticket_price >= filters.min_price
+    )
+
+if filters.max_price is not None:
+    statement = statement.where(
+        Event.ticket_price <= filters.max_price
+    )
+
+This is an illustrative query fragment. The implementation must also include date filters, deterministic ordering, pagination if supported, and literal wildcard escaping if search is intended to treat % and _ as ordinary characters.
+
+9.2 Frontend filtering behavior
+Use controlled React inputs.
+
+Recommended filters:
+
+Filter
+
+UI control
+
+Event name
+
+Search input
+
+Venue
+
+Text input
+
+Category
+
+Dropdown
+
+Start date
+
+Date picker
+
+End date
+
+Date picker
+
+Minimum price
+
+Number input
+
+Maximum price
+
+Number input
+
+Debounce text search by approximately 300 milliseconds. Cancel or ignore stale requests so that older responses cannot overwrite newer search results.
+
+Provide a Clear Filters button.
+
+If no events match, show a meaningful empty state rather than a blank screen.
+
+10. Ticket booking and cancellation workflows
+10.1 Booking workflow
+
+10.2 Booking service requirements
+The service must verify:
+
+The authenticated user exists.
+
+Ticket quantity is a strict positive integer.
+
+The event exists and has not been deleted.
+
+The event has not started.
+
+Enough seats remain after acquiring the database lock.
+
+The total price is calculated using the current database price.
+
+Inventory and booking record changes commit together.
+
+10.3 Cancellation workflow
+Cancellation must:
+
+Retrieve the booking and identify its associated event.
+
+Verify that the requester owns the booking.
+
+Lock the event row and then the booking row.
+
+Recheck ownership and booking status.
+
+Verify that the event has not started.
+
+Mark the booking as cancelled.
+
+Set the cancellation timestamp.
+
+Restore the original number of tickets.
+
+Commit both changes together.
+
+The assessment explicitly prohibits cancelling a booking twice or cancelling after an event starts. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+11. PostgreSQL row-level locking
+This is one of the most important recommended technical enhancements in EventSphere.
+
+11.1 The concurrent overbooking problem
+Suppose an event has five available seats.
+
+Two customers simultaneously request four tickets each.
+
+Without locking:
+
+Customer A
+
+Reads 5 seats
+
+Requests 4 tickets
+
+Booking accepted
+
+Customer B
+
+Reads 5 seats
+
+Requests 4 tickets
+
+Booking accepted
+
+Capacity
+5
+Tickets sold
+8
+Oversold
+3
+Both requests may read the same original inventory before either transaction commits.
+
+A normal application-level availability check is insufficient.
+
+11.2 Solution: SELECT FOR UPDATE
+BEGIN;
+
+SELECT *
+FROM events
+WHERE id = :event_id
+FOR UPDATE;
+
+-- Validate event and ticket quantity.
+
+-- Update available seats.
+
+-- Insert booking record.
+
+COMMIT;
+
+PostgreSQL locks the selected event row until the transaction completes.
+
+Other requests attempting to acquire a conflicting lock on that event must wait.
+
+11.3 Interactive booking simulation
+The following is a conceptual demonstration of serialized booking requests, not an executed PostgreSQL test.
+
+Concurrent booking simulator
+Initial available seats
+5
+
+Customer A requests
+4 tickets
+
+Customer B requests
+4 tickets
+
+Which customer acquires the lock first?
+Customer A
+Customer B
+Transaction 1 — Customer A
+
+Requests 4 · Reads 5 available
+Confirmed
+
+Lock released. Remaining seats: 1
+Transaction 2 — Customer B
+
+Requests 4 · Reads 1 available
+Rejected
+
+Confirmed tickets
+4
+Remaining seats
+1
+Inventory never becomes negative in this serialized model.
+11.4 SQLAlchemy implementation blueprint
+Repository method:
+
+from sqlalchemy import select
+
+
+class EventRepository:
+
+    def __init__(self, session):
+        self.session = session
+
+    def get_for_update(self, event_id):
+        statement = (
+            select(Event)
+            .where(Event.id == event_id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+
+        return self.session.execute(
+            statement
+        ).scalar_one_or_none()
+
+The populate_existing option helps ensure that an already-loaded ORM object is refreshed with the locked database row.
+
+Booking service:
+
+class BookingService:
+
+    def __init__(self, session, events, bookings, clock):
+        self.session = session
+        self.events = events
+        self.bookings = bookings
+        self.clock = clock
+
+    def book(self, user_id, event_id, tickets):
+
+        if type(tickets) is not int or tickets < 1:
+            raise InvalidTicketCount()
+
+        with self.session.begin():
+
+            event = self.events.get_for_update(event_id)
+
+            if event is None or event.deleted_at is not None:
+                raise EventNotFound()
+
+            now = self.clock.now()
+
+            if event.starts_at <= now:
+                raise EventAlreadyStarted()
+
+            if tickets > event.seats_available:
+                raise InsufficientSeats(
+                    event.seats_available
+                )
+
+            unit_price = event.ticket_price
+            total_price = unit_price * tickets
+
+            event.seats_available -= tickets
+
+            booking = Booking(
+
+This is a reference implementation fragment, not a complete runnable module. Exception classes, ORM models, response schemas and dependency wiring must be implemented and tested.
+
+Important SQLAlchemy detail: Authentication queries can trigger automatic transaction creation. Do not call session.begin() on a session that already has an active transaction. Use a separate authentication read session or an explicitly designed unit-of-work boundary so the service owns a fresh write transaction.
+
+11.5 Consistent locking strategy
+Every operation that can modify event inventory or booking eligibility should follow the same locking protocol.
+
+Operation
+
+Lock required
+
+Book tickets
+
+Event
+
+Cancel booking
+
+Event, then booking
+
+Add seats
+
+Event
+
+Update event
+
+Event
+
+Delete event
+
+Event
+
+Always acquire event locks before booking locks. This reduces deadlock risks.
+
+Use PostgreSQL's normal READ COMMITTED isolation level with explicit row locks for this design.
+
+Do not substitute Python threading locks for PostgreSQL locks. Python locks cannot reliably coordinate multiple backend processes or application instances.
+
+12. Atomic transactions and historical ticket prices
+12.1 Atomicity
+A successful booking requires two database changes:
+
+Reduce available seats.
+
+Insert a confirmed booking.
+
+Both must succeed together or both must fail.
+
+Do not implement this pattern:
+
+event.seats_available -= tickets
+session.commit()
+
+session.add(booking)
+session.commit()
+
+If the second operation fails, seats have disappeared without a corresponding booking.
+
+Instead:
+
+with session.begin():
+    event.seats_available -= tickets
+    session.add(booking)
+
+Repositories should not independently commit changes. The service or unit of work owns the transaction.
+
+12.2 Historical price preservation
+Suppose an event initially costs ₹499 per ticket. A customer books two tickets.
+
+Later, the admin changes the event price to ₹699.
+
+Original ticket price
+₹499
+Updated event price
+₹699
+Existing booking
+
+2 × ₹499
+₹998
+New booking
+
+2 × ₹699
+₹1,398
+Existing bookings retain their original purchase price.
+Store both the unit price at booking time and the total price.
+
+Use Python Decimal and PostgreSQL NUMERIC, not binary floating-point arithmetic.
+
+The official assessment requires the total price to reflect the ticket price at the time of booking. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+13. Business rules, validations and edge cases
+13.1 Mandatory rules
+Scenario
+
+Expected result
+
+Duplicate event code during creation
+
+Reject
+
+Duplicate event code during update
+
+Reject
+
+Updating an event with its existing code
+
+Accept
+
+Booking zero tickets
+
+Reject
+
+Booking negative tickets
+
+Reject
+
+Booking fractional tickets
+
+Reject
+
+Booking more tickets than available
+
+Reject without inventory changes
+
+Booking exactly the available seats
+
+Accept
+
+Booking a past event
+
+Reject
+
+Successful booking
+
+Store complete booking record
+
+Cancelling another user's booking
+
+Reject
+
+Cancelling after event starts
+
+Reject
+
+Cancelling twice
+
+Reject
+
+Valid cancellation
+
+Restore tickets and update status
+
+Customer attempts admin operation
+
+Reject
+
+Unauthenticated protected request
+
+Reject
+
+13.2 Recommended additional validations
+Scenario
+
+Proposed behavior
+
+Empty event name or venue
+
+Reject
+
+Negative ticket price
+
+Reject
+
+Price with more than two decimal places
+
+Reject
+
+Zero-priced event
+
+Allow
+
+Negative initial seat count
+
+Reject
+
+Zero initial seats
+
+Allow; event is sold out
+
+Adding zero or negative seats
+
+Reject
+
+Adding fractional seats
+
+Reject
+
+Boolean supplied as ticket count
+
+Reject
+
+String supplied as ticket count
+
+Reject
+
+Missing event
+
+Return 404
+
+Deleted event
+
+Return 404 for new bookings
+
+Invalid JWT
+
+Return 401
+
+Expired JWT
+
+Return 401
+
+Reversed date or price range
+
+Return 422
+
+Event starts at the current instant
+
+Reject booking and cancellation
+
+Database insert failure
+
+Roll back inventory
+
+Concurrent cancellation requests
+
+Only one succeeds
+
+Concurrent duplicate event creation
+
+Database unique constraint rejects one
+
+Use Pydantic strict integer validation:
+
+from typing import Annotated
+from pydantic import BaseModel, Field, ConfigDict
+
+
+class BookTicketsRequest(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    tickets: Annotated[
+        int,
+        Field(strict=True, ge=1, le=2147483647)
+    ]
+
+Apply suitable limits to all quantities and prevent capacity overflow when adding seats.
+
+13.3 Decisions for unspecified requirements
+The assessment does not define every possible edge case. Document these decisions in the README.
+
+Unspecified behavior
+
+Proposed decision
+
+Event deletion with confirmed bookings
+
+Reject deletion
+
+Historical booking retention
+
+Soft-delete eligible events
+
+Duplicate codes with different letter casing
+
+Normalize and reject
+
+Currency
+
+INR throughout the application
+
+Payment processing
+
+Not implemented
+
+Multiple bookings for the same event
+
+Allowed
+
+Partial booking cancellation
+
+Not supported
+
+Editing event start time with active bookings
+
+Reject changes to start time
+
+Creating events in the past
+
+Reject
+
+Adding seats after event starts
+
+Reject
+
+Event category options
+
+Configurable supported categories
+
+Time zone
+
+Store UTC, display local time
+
+These are proposed policies, not additional official assessment requirements.
+
+14. Professional and responsive frontend design
+The frontend should look like a real event booking product while remaining easy to navigate and test.
+
+14.1 Proposed customer interface
+EventSphere
+DISCOVER · CONNECT · EXPERIENCE
+Your next experience starts here.
+Discover exciting events and book your next unforgettable experience.
+
+Search events or venues...
+
+All events
+
+Music
+
+Technology
+
+Sports
+
+Upcoming events
+Filters
+
+TECHNOLOGY
+
+Future Tech Summit
+
+15 Feb · Bengaluru
+
+48 seats left
+
+₹499
+
+Book
+
+MUSIC
+
+Live Music Festival
+
+21 Feb · Mumbai
+
+24 seats left
+
+₹899
+
+Book
+
+SPORTS
+
+Champions League
+
+28 Feb · Delhi
+
+Sold out
+
+₹299
+
+Book
+
+ART & CULTURE
+
+Creative Arts Expo
+
+05 Mar · Pune
+
+72 seats left
+
+₹199
+
+Book
+
+Illustrative frontend design concept with fictional event data. This is not a screenshot of a completed application.
+14.2 Design system
+Navy
+
+#101B30
+Primary teal
+
+#0F766E
+Background
+
+#F8FAFC
+Error
+
+#DC2626
+Recommended typography: Inter or a system sans-serif font.
+
+Use consistent spacing, rounded cards, accessible contrast, restrained shadows and meaningful status indicators.
+
+14.3 Booking dialog concept
+Book your tickets
+Future Technology Summit
+
+15 February 2027 · Bengaluru
+Ticket quantity
+
+48 seats available
+2
+Price per ticket
+
+₹499.00
+
+Total amount
+
+₹998.00
+Confirm booking
+
+Interactive pricing preview only. No real booking or payment is performed.
+In the actual application, disable confirmation while the booking request is pending. The displayed price is only a preview; the server determines the authoritative booking amount.
+
+14.4 Frontend routes
+Route
+
+Access
+
+/login
+
+Public
+
+/register
+
+Public
+
+/events
+
+Authenticated
+
+/my-bookings
+
+Authenticated
+
+/admin
+
+Admin
+
+/admin/events
+
+Admin
+
+/admin/events/new
+
+Admin
+
+/admin/events/:id/edit
+
+Admin
+
+14.5 Responsive and accessible behavior
+Support mobile, tablet and desktop layouts. Use one-column event cards on small screens, two columns on tablets and three or four on larger screens.
+
+Use semantic HTML5 elements, accessible form labels, keyboard navigation, visible focus indicators, appropriate dialog focus management and screen-reader-friendly error messages.
+
+Animations, dark mode, custom event images and skeleton loading effects are optional.
+
+15. Complete project folder structure
+EventSphere/
+│
+├── backend/
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── main.py
+│   │   │
+│   │   ├── api/
+│   │   │   ├── dependencies.py
+│   │   │   └── routes/
+│   │   │       ├── auth.py
+│   │   │       ├── events.py
+│   │   │       ├── bookings.py
+│   │   │       └── health.py
+│   │   │
+│   │   ├── core/
+│   │   │   ├── config.py
+│   │   │   ├── security.py
+│   │   │   ├── exceptions.py
+│   │   │   ├── error_handlers.py
+│   │   │   └── clock.py
+│   │   │
+│   │   ├── db/
+│   │   │   ├── base.py
+│   │   │   └── session.py
+│   │   │
+│   │   ├── models/
+│   │   │   ├── user.py
+│   │   │   ├── event.py
+│   │   │   └── booking.py
+│   │   │
+│   │   ├── schemas/
+│   │   │   ├── auth.py
+│   │   │   ├── user.py
+│   │   │   ├── event.py
+│   │   │   ├── booking.py
+│   │   │   └── common.py
+│   │   │
+│   │   ├── repositories/
+│   │   │   ├── users.py
+│   │   │   ├── events.py
+│   │   │   └── bookings.py
+│   │   │
+│   │   ├── services/
+│   │   │   ├── auth_service.py
+│   │   │   ├── event_service.py
+│   │   │   └── booking_service.py
+│   │   │
+│   │   └── scripts/
+│   │       ├── create_admin.py
+│   │       └── seed_demo.py
+│   │
+│   ├── alembic/
+│   │   ├── versions/
+│   │   ├── env.py
+│   │   └── script.py.mako
+│   │
+│   ├── tests/
+│   │   ├── conftest.py
+│   │   ├── unit/
+│   │   │   ├── test_auth_service.py
+│   │   │   ├── test_event_service.py
+│   │   │   └── test_booking_service.py
+│   │   ├── integration/
+│   │   │   ├── test_auth_api.py
+│   │   │   ├── test_events_api.py
+│   │   │   ├── test_bookings_api.py
+│   │   │   └── test_database_constraints.py
+│   │   ├── concurrency/
+│   │   │   ├── test_concurrent_booking.py
+│   │   │   └── test_concurrent_cancellation.py
+│   │   └── security/
+│   │       └── test_authorization.py
+│   │
+│   ├── alembic.ini
+│   ├── pyproject.toml
+│   ├── requirements.txt
+│   ├── requirements-dev.txt
+│   ├── Dockerfile
+│   └── .dockerignore
+│
+├── frontend/
+│   ├── src/
+│   │   ├── api/
+│   │   │   ├── client.ts
+│   │   │   ├── auth.ts
+│   │   │   ├── events.ts
+│   │   │   └── bookings.ts
+│   │   ├── components/
+│   │   │   ├── common/
+│   │   │   ├── layout/
+│   │   │   ├── events/
+│   │   │   ├── bookings/
+│   │   │   └── admin/
+│   │   ├── context/
+│   │   │   └── AuthContext.tsx
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   │   ├── LoginPage.tsx
+│   │   │   ├── RegisterPage.tsx
+│   │   │   ├── EventsPage.tsx
+│   │   │   ├── MyBookingsPage.tsx
+│   │   │   └── admin/
+│   │   ├── routes/
+│   │   │   ├── ProtectedRoute.tsx
+│   │   │   └── AdminRoute.tsx
+│   │   ├── types/
+│   │   ├── utils/
+│   │   ├── tests/
+│   │   ├── App.tsx
+│   │   ├── main.tsx
+│   │   └── index.css
+│   ├── public/
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── vite.config.ts
+│   ├── tsconfig.json
+│   ├── Dockerfile
+│   └── .dockerignore
+│
+├── docs/
+│   ├── architecture.md
+│   ├── api-contracts.md
+│   ├── decisions/
+│   │   ├── 001-postgresql-locking.md
+│   │   ├── 002-price-snapshot.md
+│   │   └── 003-event-deletion.md
+│   └── screenshots/
+│
+├── reports/
+│   ├── backend-junit.xml
+│   ├── backend-coverage.xml
+│   ├── frontend-junit.xml
+│   └── test-report.md
+│
+├── prompts/
+│   ├── README.md
+│   ├── chatgpt-planning.txt
+│   └── antigravity-session.jsonl
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+└── README.md
+The report and conversation filenames are proposed destinations. Only create or commit them when genuine reports and conversation exports are available.
+
+16. Genuine Test-Driven Development
+TDD is not optional for this assessment.
+
+Incubyte specifically expects tests before implementation and a visible Red-Green-Refactor pattern in Git history. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+
+16.1 Red phase
+Write a test for a business behavior that has not yet been implemented.
+
+Run the test and confirm that it fails for the expected reason.
+
+Example:
+
+def test_booking_rejects_insufficient_seats(
+    booking_service,
+    event,
+    customer,
+):
+    event.seats_available = 3
+
+    with pytest.raises(InsufficientSeats):
+        booking_service.book(
+            customer.id,
+            event.id,
+            tickets=4,
+        )
+
+    assert event.seats_available == 3
+
+Commit the genuine failing test.
+
+git add backend/tests
+git commit
+
+Suggested commit message:
+
+test(booking): RED reject bookings exceeding availability
+Include the mandatory AI trailer if AI assisted with this test.
+
+16.2 Green phase
+Implement the minimum production code required to satisfy the test.
+
+if tickets > event.seats_available:
+    raise InsufficientSeats(event.seats_available)
+
+Run the test again. If it passes, run the relevant regression suite.
+
+Suggested commit:
+
+feat(booking): GREEN enforce available seat validation
+16.3 Refactor phase
+Improve the design without changing observable behavior.
+
+For example, extract repeated event eligibility checks into a meaningful function if duplication exists.
+
+Run the tests again.
+
+Suggested commit:
+
+refactor(booking): centralize event eligibility validation
+Do not manufacture unnecessary refactors merely to create commit messages.
+
+16.4 Recommended implementation order
+Cycle
+
+Behavior to develop
+
+1
+
+User registration
+
+2
+
+Duplicate email rejection
+
+3
+
+Password hashing
+
+4
+
+Login and JWT generation
+
+5
+
+Protected endpoint authentication
+
+6
+
+Admin authorization
+
+7
+
+Event creation
+
+8
+
+Unique event code validation
+
+9
+
+Upcoming event listing
+
+10
+
+Event search and filtering
+
+11
+
+Event update
+
+12
+
+Event deletion
+
+13
+
+Successful booking
+
+14
+
+Invalid ticket quantities
+
+15
+
+Insufficient seats
+
+16
+
+Past event rejection
+
+17
+
+Historical ticket price
+
+18
+
+Personal booking history
+
+19
+
+Successful cancellation
+
+20
+
+Cancellation ownership
+
+21
+
+Duplicate and late cancellation
+
+22
+
+Admin seat addition
+
+23
+
+Atomic rollback
+
+24
+
+Concurrent booking
+
+25
+
+Concurrent cancellation
+
+26
+
+Frontend authentication
+
+27
+
+Frontend event discovery
+
+28
+
+Booking and cancellation UI
+
+29
+
+Admin event management UI
+
+This is a suggested development sequence, not a record of completed TDD cycles.
+
+If the project has already been implemented, do not fabricate earlier failing tests, backdate commits or reconstruct a false TDD history. Preserve the genuine history and apply TDD to subsequent fixes and improvements.
+
+17. Complete testing strategy
+17.1 Testing layers
+
+Favor fast, meaningful tests while using real PostgreSQL for database-specific guarantees.
+17.2 Backend unit tests
+Module
+
+Important test cases
+
+Authentication
+
+Valid registration, duplicate email, password verification
+
+JWT
+
+Valid token, expired token, malformed token, incorrect signature
+
+Event service
+
+Creation, update, duplicate code, deletion
+
+Search
+
+Individual filters, combined filters, range validation
+
+Booking service
+
+Successful booking, insufficient seats, invalid quantity
+
+Pricing
+
+Decimal accuracy and historical price preservation
+
+Cancellation
+
+Ownership, eligibility, repeated cancellation
+
+Seat addition
+
+Valid addition, invalid quantity, overflow
+
+Time handling
+
+Exact start-time boundary
+
+Inject a clock dependency instead of relying on real system time in unit tests.
+
+This makes tests deterministic.
+
+17.3 Integration tests
+Use a real PostgreSQL test database with Alembic migrations applied.
+
+Test the API through HTTPX and FastAPI's ASGI application.
+
+Integration tests should verify:
+
+Actual HTTP status codes.
+
+Request and response schemas.
+
+Database persistence.
+
+Unique constraints.
+
+Foreign-key constraints.
+
+Inventory constraints.
+
+Authentication and authorization.
+
+Transaction rollback.
+
+Booking ownership.
+
+Historical booking prices.
+
+Search behavior.
+
+SQLite or mocked repositories are insufficient to verify PostgreSQL row-level locking.
+
+17.4 Concurrency tests
+The most important concurrency test:
+
+Initial event inventory: five seats.
+
+Two independent customers simultaneously request four tickets each.
+
+Expected behavior:
+
+Assertion
+
+Expected value
+
+Successful bookings
+
+1
+
+Rejected bookings
+
+1
+
+Confirmed tickets
+
+4
+
+Remaining seats
+
+1
+
+Negative inventory
+
+Never
+
+Illustrative test structure:
+
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
+
+
+def test_concurrent_booking_does_not_oversell(
+    seeded_event,
+    customer_tokens,
+    client_factory,
+    session_factory,
+):
+    barrier = Barrier(2)
+
+    def attempt_booking(token):
+        with client_factory() as client:
+            barrier.wait(timeout=5)
+
+            response = client.post(
+                f"/api/events/{seeded_event.id}/book",
+                json={"tickets": 4},
+                headers={
+                    "Authorization": f"Bearer {token}"
+                },
+            )
+
+            return response.status_code
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        statuses = list(
+            pool.map(
+                attempt_booking,
+                customer_tokens,
+            )
+        )
+
+    assert sorted(statuses) == [201, 409]
+
+
+The complete test must also query the booking records and assert that exactly four tickets were confirmed.
+
+Use independent database sessions and connections. Seed data must be committed before concurrent requests begin.
+
+The barrier coordinates request starts, but does not guarantee that both requests reach the critical section simultaneously. Add a deterministic integration test that holds an event row lock in one transaction and verifies that a second transaction waits and revalidates inventory after the first commits.
+
+Additional concurrency cases:
+
+Scenario
+
+Expected behavior
+
+Two customers book the last seat
+
+Only one succeeds
+
+Multiple customers book within capacity
+
+All eligible bookings succeed
+
+Two requests cancel the same booking
+
+Only one restores seats
+
+Booking and seat addition overlap
+
+Inventory remains consistent
+
+Booking and event deletion overlap
+
+No booking against a deleted event
+
+Booking and price update overlap
+
+Booking uses the price observed under lock
+
+17.5 Atomic rollback test
+Force a booking persistence failure after inventory has been modified but before the transaction commits.
+
+Verify that:
+
+No booking record exists.
+
+Available seats remain at their original value.
+
+The failed transaction is rolled back.
+
+Subsequent valid requests can still succeed.
+
+17.6 Security testing
+Test
+
+Expected result
+
+Missing token
+
+401
+
+Expired token
+
+401
+
+Modified token
+
+401
+
+Customer creates event
+
+403
+
+Customer adds seats
+
+403
+
+Customer updates event
+
+403
+
+Customer deletes event
+
+403
+
+User cancels another user's booking
+
+403 or documented 404
+
+Registration attempts to assign admin role
+
+Reject
+
+Password hash appears in API response
+
+Never
+
+SQL injection-like search input
+
+Treated as data
+
+Malicious HTML in event description
+
+Rendered safely as text
+
+Client supplies fake booking price
+
+Reject unexpected field
+
+Use parameterized SQLAlchemy queries and avoid React's dangerouslySetInnerHTML for untrusted event descriptions.
+
+17.7 Frontend tests
+Use Vitest, React Testing Library and optionally Mock Service Worker for API mocking.
+
+Component
+
+Test behavior
+
+Login form
+
+Valid submission and error display
+
+Registration form
+
+Validation and success
+
+Protected route
+
+Unauthenticated redirect
+
+Admin route
+
+Customer access denied
+
+Event card
+
+Correct event information
+
+Sold-out event
+
+Booking button disabled
+
+Past event
+
+Booking button disabled
+
+Search filters
+
+Correct API query
+
+Booking dialog
+
+Quantity validation and total preview
+
+Booking submission
+
+Pending state prevents repeated submission
+
+My Bookings
+
+Correct booking status
+
+Cancel button
+
+Disabled for ineligible bookings
+
+Admin form
+
+Validation and successful submission
+
+API failure
+
+Clear error message
+
+17.8 Coverage and report generation
+Backend:
+
+cd backend
+
+pytest -v \
+  --cov=app \
+  --cov-branch \
+  --cov-report=term-missing \
+  --cov-report=html:../reports/backend-html \
+  --cov-report=xml:../reports/backend-coverage.xml \
+  --junitxml=../reports/backend-junit.xml
+
+Frontend:
+
+cd frontend
+
+npm ci
+npm run test -- --run --coverage
+npm run build
+
+Configure the frontend test script and coverage provider before running these commands.
+
+A reasonable engineering target is at least 85% backend coverage, with particularly thorough booking and cancellation tests. This is a suggested target, not an official threshold or achieved result.
+
+Do not exclude difficult business logic merely to increase coverage.
+
+18. Git commit strategy and mandatory AI co-authorship
+18.1 Fresh repository requirement
+Incubyte requires a new repository whose first commit is dated after receiving this assessment. Reused repositories from previous Incubyte katas are explicitly prohibited. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+For a genuinely new project:
+
+mkdir EventSphere
+cd EventSphere
+git init -b main
+
+If the assessment repository already exists, continue using its genuine history. Do not initialize a replacement solely to conceal earlier work.
+
+18.2 Commit message conventions
+Prefix
+
+Purpose
+
+test:
+
+Add or improve tests
+
+feat:
+
+Implement functionality
+
+fix:
+
+Correct defects
+
+refactor:
+
+Improve internal design
+
+docs:
+
+Documentation
+
+chore:
+
+Tooling and configuration
+
+ci:
+
+CI workflows
+
+build:
+
+Build and dependency configuration
+
+18.3 AI co-authorship
+For every commit involving AI assistance, including planning, boilerplate, tests, debugging and documentation, use the required co-author trailer.
+
+The official PDF provides this format:
+
+Co-authored-by: AI Tool Name <AI@users.noreply.github.com>
+It instructs candidates to place the trailer at the end of the commit message after two empty lines. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+Example for this planning session:
+
+docs: define EventSphere architecture and API contracts
+
+Used ChatGPT to analyze the assessment requirements,
+evaluate architecture options, and propose API contracts.
+
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+Example for Antigravity-assisted development:
+
+feat(booking): implement transactional ticket booking
+
+Used Google Antigravity to assist with the SQLAlchemy
+transaction implementation and reviewed the locking logic.
+
+
+Co-authored-by: Google Antigravity <AI@users.noreply.github.com>
+If both tools contributed to a commit, include both trailers.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+Co-authored-by: Google Antigravity <AI@users.noreply.github.com>
+Only attribute tools that actually contributed. These examples are based on the assessment's prescribed placeholder email convention, not verified individual GitHub bot identities.
+
+18.4 Suggested commit progression
+chore: initialize EventSphere project
+
+docs: document assessment requirements and architecture
+
+test(auth): RED define user registration behavior
+
+feat(auth): GREEN implement user registration
+
+test(events): RED reject duplicate event codes
+
+feat(events): GREEN enforce unique event codes
+
+test(booking): RED define successful booking behavior
+
+feat(booking): GREEN implement ticket reservation
+
+test(booking): RED reject concurrent overbooking
+
+fix(booking): GREEN serialize event inventory updates
+
+refactor(booking): simplify transaction coordination
+
+test(cancellation): RED prevent repeated cancellation
+
+feat(cancellation): GREEN restore seats exactly once
+
+feat(frontend): implement customer event dashboard
+
+feat(admin): implement event management interface
+
+ci: automate backend and frontend verification
+
+docs: add verified setup instructions and screenshots
+
+docs: record AI usage and complete conversation history
+This sequence is illustrative. Actual commits must reflect the real order and content of development.
+
+Do not squash genuine TDD commits before submission.
+
+19. Docker and GitHub Actions
+Docker and CI are recommended enhancements, not explicit assessment mandates.
+
+19.1 Environment configuration
+Create .env.example:
+
+POSTGRES_DB=eventsphere
+POSTGRES_USER=eventsphere
+POSTGRES_PASSWORD=replace_for_local_development
+
+DATABASE_URL=postgresql+psycopg://eventsphere:replace_for_local_development@db:5432/eventsphere
+
+JWT_SECRET=replace_with_a_secure_random_secret
+JWT_ALGORITHM=HS256
+JWT_EXPIRE_MINUTES=30
+
+CORS_ORIGINS=["http://localhost:5173"]
+
+VITE_API_URL=http://localhost:8000/api
+Generate a real JWT secret locally.
+
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+
+Keep actual .env files out of version control.
+
+19.2 Backend Dockerfile
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+RUN useradd --create-home appuser
+
+COPY --chown=appuser:appuser . .
+
+USER appuser
+
+EXPOSE 8000
+
+CMD ["uvicorn", "app.main:app", \
+     "--host", "0.0.0.0", "--port", "8000"]
+
+19.3 Frontend Dockerfile
+FROM node:22-alpine
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+
+RUN npm ci
+
+COPY . .
+
+EXPOSE 5173
+
+CMD ["npm", "run", "dev", "--", \
+     "--host", "0.0.0.0"]
+
+This frontend Dockerfile is intended for local development. For production container deployment, use a multi-stage build and serve the generated static assets.
+
+19.4 Docker Compose
+services:
+
+  db:
+    image: postgres:16-alpine
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_ALGORITHM: ${JWT_ALGORITHM}
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    ports:
+      - "8000:8000"
+
+    command: >
+      sh -c "alembic upgrade head &&
+      uvicorn app.main:app
+      --host 0.0.0.0 --port 8000"
+
+  frontend:
+    build: ./frontend
+
+    environment:
+      VITE_API_URL: ${VITE_API_URL}
+
+    ports:
+      - "5173:5173"
+
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+
+The database volume preserves data across ordinary container restarts.
+
+Start the application:
+
+docker compose up --build
+
+Proposed local URLs:
+
+Service
+
+URL
+
+Frontend
+
+http://localhost:5173
+
+Backend
+
+http://localhost:8000
+
+Swagger documentation
+
+http://localhost:8000/docs
+
+Health endpoint
+
+http://localhost:8000/health
+
+These URLs will work only after the corresponding application components are implemented and running.
+
+19.5 GitHub Actions CI
+Create .github/workflows/ci.yml.
+
+name: EventSphere CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+
+  backend:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+
+        env:
+          POSTGRES_DB: eventsphere_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+
+        ports:
+          - 5432:5432
+
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/eventsphere_test
+      JWT_SECRET: ci-only-test-secret-not-for-production
+      JWT_ALGORITHM: HS256
+      JWT_EXPIRE_MINUTES: 30
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+
+      - name: Apply migrations
+        run: alembic upgrade head
+
+      - name: Run backend tests
+        run: |
+          mkdir -p ../reports
+          pytest -v --cov=app --cov-branch \
+            --cov-report=term-missing \
+            --cov-report=xml:../reports/backend-coverage.xml \
+            --junitxml=../reports/backend-junit.xml
+
+      - name: Upload backend reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-reports
+          path: reports/*.xml
+
+  frontend:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run frontend tests
+        run: npm run test -- --run --coverage
+
+      - name: Build frontend
+        run: npm run build
+
+Verify action versions, package compatibility and required environment variables during implementation.
+
+Recommended additional CI checks include Ruff for Python linting, ESLint for TypeScript, type checking and frontend report artifact uploads.
+
+A failing CI run during a genuine RED commit is not something to conceal. The final submitted commit should have a passing verification run.
+
+20. README, screenshots and test reports
+20.1 README structure
+The README should enable a reviewer to understand, install, run and verify the project without needing your assistance.
+
+Recommended structure:
+
+# EventSphere – Event Ticket Booking System
+
+## Project Overview
+
+## Features
+
+## Technology Stack
+
+## System Architecture
+
+## Database Design
+
+## Getting Started
+
+### Prerequisites
+
+### Environment Variables
+
+### Run with Docker
+
+### Run Without Docker
+
+### Create an Admin Account
+
+### Seed Demonstration Data
+
+## API Documentation
+
+## Business Rules
+
+## Concurrency and Transaction Safety
+
+## Architectural Decisions
+
+## Testing
+
+### Backend Tests
+
+### Frontend Tests
+
+### Concurrency Tests
+
+### Actual Test Results
+
+## Application Screenshots
+
+## My AI Usage
+
+## Known Limitations
+
+## Optional Deployment
+20.2 Mandatory screenshots
+Capture real screenshots after the application is running.
+
+Filename
+
+Screenshot content
+
+01-login.png
+
+Login page
+
+02-register.png
+
+Registration page
+
+03-events.png
+
+Customer event dashboard
+
+04-search.png
+
+Search and filters
+
+05-booking.png
+
+Booking confirmation dialog
+
+06-my-bookings.png
+
+Confirmed and cancelled bookings
+
+07-admin-dashboard.png
+
+Admin management
+
+08-create-event.png
+
+Event creation form
+
+09-add-seats.png
+
+Seat addition interface
+
+10-mobile-view.png
+
+Responsive mobile layout
+
+Do not use conceptual mockups as evidence of completed functionality.
+
+20.3 Test report template
+Create reports/test-report.md using actual execution results.
+
+# EventSphere Test Report
+
+## Verification Environment
+
+- Commit SHA:
+- Execution date:
+- Python version:
+- Node.js version:
+- PostgreSQL version:
+
+## Backend
+
+- Command executed:
+- Tests collected:
+- Passed:
+- Failed:
+- Skipped:
+- Statement coverage:
+- Branch coverage:
+
+## Frontend
+
+- Command executed:
+- Tests collected:
+- Passed:
+- Failed:
+- Coverage:
+
+## Concurrency Verification
+
+- Concurrent booking result:
+- Concurrent cancellation result:
+- Transaction rollback result:
+
+## Build Verification
+
+- Backend startup:
+- Frontend production build:
+- Docker Compose startup:
+- Database migrations:
+- CI workflow URL:
+
+## Known Failures or Limitations
+Populate these fields only after executing the relevant tests.
+
+Do not write claims such as "100% tests passed," "95% coverage" or "production ready" unless supported by actual evidence.
+
+21. Mandatory My AI Usage documentation
+This section is especially important because Incubyte explicitly encourages AI assistance while requiring complete transparency.
+
+The README must include a section titled exactly My AI Usage that describes the tools used, how they were used and your reflection on their impact. You must also be prepared to discuss that usage in the interview. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+21.1 Suggested README wording
+The following is a draft. Keep the ChatGPT planning description if accurate, and update the Antigravity and reflection sections to match your actual development experience.
+
+My AI Usage
+I used AI tools during the development of EventSphere as part of the AI-assisted software development workflow encouraged by the Incubyte assessment.
+
+Tools Used
+ChatGPT
+
+I used ChatGPT to analyze the assessment requirements and prepare a detailed implementation blueprint. This included technology selection, system architecture, database design, REST API contracts, authentication, authorization, transaction management, concurrency control, frontend design, testing strategies, and submission requirements.
+
+Google Antigravity
+
+[Describe the actual implementation, testing, debugging, refactoring, and verification activities for which Google Antigravity was used.]
+
+Review and Verification
+[Explain which AI-generated suggestions you reviewed, what you changed, which tests you executed, and how you verified that the implementation satisfies the assessment.]
+
+Reflection
+[Describe how AI affected your development speed, understanding, problem-solving process, and code quality. Include specific examples of useful suggestions, incorrect suggestions, or decisions that required your own judgment.]
+
+Transparency
+AI-assisted commits include co-authorship trailers as required by the assessment. The complete AI conversation histories are provided in the prompts/ directory through original exports or public conversation share links.
+
+The final reflection should be written from your actual experience, rather than copied as a claim about work you have not performed.
+
+21.2 Raw AI conversation history
+The official assessment states that every AI session used on the assessment must be included exactly as the tool exports or saves it, or through public share links.
+
+Summarizing, editing or converting the conversation history is prohibited and may lead to immediate rejection.
+
+Permitted redactions are credentials, personal information and local file paths. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+Recommended structure:
+
+prompts/
+├── README.md
+├── chatgpt-original-planning.txt
+├── chatgpt-consolidated-review.txt
+├── antigravity-session-01.jsonl
+├── antigravity-session-02.jsonl
+└── additional-ai-sessions/
+Use the original export formats where available. Do not convert JSONL to Markdown simply for readability.
+
+21.3 Using public share links
+Instead of storing a ChatGPT export, you can include a public share link in prompts/README.md.
+
+Example:
+
+# AI Conversation History
+
+## ChatGPT
+
+- Original assessment planning:
+  [Insert actual public conversation share link]
+
+- Consolidated architecture and review:
+  [Insert actual public conversation share link]
+
+## Google Antigravity
+
+- Session 1: antigravity-session-01.jsonl
+- Session 2: antigravity-session-02.jsonl
+To share this conversation, use the Share option in ChatGPT, create the conversation link and copy it into the repository.
+
+Check the shared conversation for credentials and personal information before making it public.
+
+Important: This consolidated planning session does not replace any earlier ChatGPT or Antigravity sessions used for the assessment. Every actual session must be included. Do not recreate a cleaner conversation and present it as the complete original development history.
+
+22. Optional live deployment
+Live deployment is explicitly described as optional brownie points. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+Only prioritize deployment after mandatory functionality, tests, documentation and AI transparency are complete.
+
+22.1 Deployment architecture
+
+22.2 Backend deployment
+Deploy the backend directory to Render.
+
+Configure:
+
+Python environment.
+
+Production PostgreSQL connection string.
+
+JWT secret.
+
+Allowed frontend origin.
+
+Database migrations.
+
+Health check endpoint.
+
+Uvicorn startup command.
+
+Example startup command:
+
+uvicorn app.main:app \
+  --host 0.0.0.0 \
+  --port "$PORT"
+
+Run alembic upgrade head as a controlled deployment step before serving traffic.
+
+22.3 Frontend deployment
+Deploy the frontend directory to Vercel.
+
+Configure the Vite build command:
+
+npm run build
+
+Output directory:
+
+dist
+Environment variable:
+
+VITE_API_URL=https://your-backend-host/api
+Configure SPA routing fallback so direct navigation to /my-bookings and admin routes works.
+
+Verify the deployed authentication flow, CORS configuration, database persistence and booking behavior.
+
+Current hosting availability, pricing and free-tier restrictions have not been verified in this planning session.
+
+23. Final assessment compliance checklist
+Use this interactive checklist to track genuine completion. All items are initially unchecked because this blueprint does not establish their implementation status.
+
+Submission readiness
+0 of 48 checks completed
+0%
+Repository and development process
+0/4
+
+Fresh repository with genuine commit dates
+
+Descriptive Git commit history
+
+Genuine Red-Green-Refactor evidence
+
+AI co-authorship on every applicable commit
+Backend requirements
+0/11
+
+Persistent PostgreSQL database
+
+Registration and login
+
+Token-based authentication
+
+Protected event and booking endpoints
+
+Admin-only event creation, update and deletion
+
+Upcoming event listing
+
+Search by name, venue, category, date and price
+
+Ticket booking with inventory reduction
+
+Admin-only seat addition
+
+Personal booking history
+
+Owner-only booking cancellation
+Business rules
+0/9
+
+Unique event codes enforced
+
+Strict positive integer ticket quantities
+
+Insufficient seats rejected without inventory changes
+
+Past event bookings rejected
+
+Complete booking records persisted
+
+Historical booking prices preserved
+
+Late cancellation rejected
+
+Repeated cancellation rejected
+
+Valid cancellation restores seats
+Frontend requirements
+0/10
+
+React, HTML5, CSS3 and Tailwind
+
+Registration and login forms
+
+Upcoming events dashboard
+
+Search and filter interface
+
+Ticket quantity selection
+
+Sold-out and past-event booking disabled
+
+My Bookings page
+
+Eligible cancellation controls
+
+Admin create, edit, delete and add-seats UI
+
+Responsive and accessible design
+Testing and deliverables
+0/8
+
+Meaningful automated tests
+
+Actual test report generated
+
+README explains project and setup
+
+Real application screenshots included
+
+My AI Usage section completed accurately
+
+All original AI sessions included in prompts/
+
+No committed credentials or copied repository code
+
+Public repository or verified Git bundle ready
+Recommended engineering verification
+0/6
+
+Real PostgreSQL concurrency tests
+
+Atomic rollback verified
+
+Alembic migrations verified
+
+Docker Compose startup verified
+
+GitHub Actions verification passed
+
+Security and authorization tests passed
+23.1 Final technical verification
+Before submission, execute and inspect the results of:
+
+git status
+
+git log --oneline
+
+git log -1 --format=%H
+
+git log --format=full
+
+docker compose config
+
+docker compose up --build
+
+Also execute the complete backend test suite, frontend test suite, frontend production build and migration verification.
+
+Test the application manually using both customer and administrator accounts.
+
+23.2 Submission options
+Incubyte allows two submission methods.
+
+Option A — Public GitHub repository
+Submit the public repository URL.
+
+Verify that the repository can be accessed without signing in, that the README renders correctly, that all required files are committed and that conversation share links are accessible.
+
+Option B — Git bundle
+If you prefer to keep the repository private:
+
+git bundle create Shiva_Singh.bundle --all
+
+Verify the bundle:
+
+git bundle verify Shiva_Singh.bundle
+
+Optionally clone it into a separate directory to confirm that the repository and commit history can be recovered.
+
+git clone Shiva_Singh.bundle verification-copy
+
+The official assessment requires all work to be committed before creating the bundle. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+The supplied PDF does not provide a visible submission URL or deadline in its extracted text. Confirm the exact submission instructions from the original recruiter communication.
+
+24. Interview preparation and architectural decisions
+You should be able to explain every major decision without depending on AI during the technical discussion.
+
+Question 1: Tell me about your project.
+Suggested answer:
+
+EventSphere is a full-stack event ticket booking system built using FastAPI, React, TypeScript and PostgreSQL. Customers can discover events, book tickets and manage their bookings, while administrators can manage events and seating capacity.
+
+The main technical focus is maintaining consistent ticket inventory during concurrent bookings. I designed the system around database transactions, row-level locking, role-based authorization and automated testing.
+
+Use this answer after the described features are actually implemented.
+
+Question 2: Why did you choose FastAPI?
+FastAPI provides request validation, dependency injection and automatic API documentation. Python also makes the business logic readable and easy to test. It allowed me to focus on correctness and maintainability instead of writing unnecessary framework boilerplate.
+
+Question 3: Why PostgreSQL instead of MongoDB?
+The application has clear relationships between users, events and bookings. PostgreSQL provides foreign keys, unique constraints, atomic transactions and row-level locking. These features are particularly useful for preventing overbooking and maintaining inventory consistency.
+
+Question 4: How do you prevent overbooking?
+I use PostgreSQL's SELECT FOR UPDATE to lock the event row during booking. The first transaction checks availability, updates the seats and creates the booking before releasing the lock. A second transaction waits and then checks the updated availability.
+
+This prevents two customers from successfully reserving the same remaining inventory.
+
+Question 5: Why is checking available seats in Python not sufficient?
+Two requests can read the same available seat count before either updates it. This creates a race condition. Database-level locking coordinates requests even when they are handled by different application processes.
+
+Question 6: What happens if booking creation fails after reducing seats?
+Both operations are performed inside the same database transaction. If booking creation fails, the transaction rolls back and the seat count returns to its previous value.
+
+Question 7: What are ACID properties?
+Property
+
+Explanation in EventSphere
+
+Atomicity
+
+Booking creation and seat reduction succeed or fail together
+
+Consistency
+
+Database constraints and business rules preserve valid data
+
+Isolation
+
+Concurrent bookings cannot incorrectly share inventory
+
+Durability
+
+Committed bookings survive ordinary database restarts
+
+Question 8: Why store the booking price separately?
+The event price can change after a customer books tickets. If I calculate old booking amounts using the current event price, the historical amount becomes incorrect. Storing the original unit price and total price preserves the booking record.
+
+Question 9: How do you prevent double cancellation?
+The cancellation service locks the relevant records and checks whether the booking is still confirmed. The first successful cancellation changes the status and restores the seats. A second cancellation sees the cancelled status and is rejected.
+
+Question 10: How does JWT authentication work?
+After successful login, the backend generates a signed token containing the user's identity and expiry. The frontend sends it in the Authorization header. The backend verifies the token and identifies the current user before allowing protected operations.
+
+Question 11: Authentication versus authorization?
+Authentication determines who the user is. Authorization determines what that user is allowed to do.
+
+For example, a customer can log in and book tickets but cannot create or delete events.
+
+Question 12: Why hash passwords instead of encrypting them?
+Password hashing is designed to be one-way. During login, the supplied password is verified against the stored hash. There is no need to recover the original password.
+
+Argon2id also makes password guessing computationally expensive.
+
+Question 13: What is the difference between a service and a repository?
+A service contains business rules, such as checking whether an event can be booked. A repository handles database operations, such as retrieving or saving an event.
+
+Separating these responsibilities improves readability and testability.
+
+Question 14: How did you apply SOLID principles?
+I separated HTTP handling, business logic and database access. Services receive their dependencies rather than creating them internally. This allows business logic to be tested independently and reduces unnecessary coupling between components.
+
+Question 15: Explain Red-Green-Refactor.
+First, I write a test for a new behavior and confirm that it fails. Then I implement the minimum code needed to pass the test. Finally, I improve the code structure while ensuring the tests continue to pass.
+
+During the interview, show a genuine example from your Git history.
+
+Question 16: How did you test concurrency?
+Explain the real concurrency tests you implemented. The proposed approach uses independent requests and database sessions to compete for limited inventory, then verifies the HTTP responses, confirmed booking records and final seat count.
+
+Do not claim the tests passed unless you have executed them successfully.
+
+Question 17: Why not use a Python mutex?
+A Python mutex generally coordinates threads within one process. It cannot reliably protect shared database inventory across multiple processes or backend instances. PostgreSQL row-level locks protect the shared resource directly.
+
+Question 18: What happens when two admins create the same event code?
+Application validation can detect an existing code, but simultaneous requests could still pass that check. The database unique constraint is the final guarantee. The backend catches the constraint violation and returns a clear conflict response.
+
+Question 19: Why did you choose a modular monolith?
+The project has a limited number of closely related business domains. A modular monolith provides clear separation without introducing network communication, distributed transactions or deployment complexity. It is easier to develop, test and maintain at this scale.
+
+Question 20: How did you use AI?
+I used ChatGPT to analyze the assessment and plan the architecture, API contracts, business rules and testing strategy.
+
+For the implementation portion, explain exactly how you used Antigravity, which suggestions you accepted or changed, what you verified yourself and how you handled any incorrect suggestions.
+
+Show the AI co-authorship trailers, original conversation histories and README disclosure.
+
+Question 21: What are your project's limitations?
+Possible limitations, if they remain true at submission, include no real payment gateway, no assigned-seat selection, no email notifications and no distributed caching.
+
+These features were not required by the assessment. The priority was reliable core booking functionality, maintainable architecture and meaningful testing.
+
+25. Google Antigravity implementation instructions
+The following prompt can be used alongside this complete planning conversation to guide Antigravity through implementation and verification.
+
+You are assisting me with my Incubyte Software Craftsperson Apprenticeship assessment: EventSphere – Event Ticket Booking System.
+
+Read the original official assessment PDF and the complete ChatGPT planning conversation I provide. Treat the official assessment as the authoritative source whenever a proposed architecture decision conflicts with its requirements.
+
+Technology stack:
+
+Python 3.12 and FastAPI
+
+React, TypeScript, Vite and Tailwind CSS
+
+PostgreSQL, SQLAlchemy 2.x and Alembic
+
+JWT authentication and Argon2id password hashing
+
+Pytest, HTTPX and Pytest-cov
+
+Vitest and React Testing Library
+
+Docker and Docker Compose
+
+GitHub Actions
+
+Optional Render and Vercel deployment
+
+Implementation instructions:
+
+Inspect the existing repository and genuine Git history before modifying anything.
+
+Map every official assessment requirement to the corresponding implementation and automated tests.
+
+Preserve the exact mandatory API endpoint paths and HTTP methods.
+
+Use clean, modular architecture with separate routers, services, repositories, models, schemas and security dependencies.
+
+Implement all authentication, authorization, event management, search, booking, cancellation and seat addition requirements.
+
+Use PostgreSQL SELECT FOR UPDATE for inventory-changing operations and consistent lock ordering.
+
+Ensure booking creation and inventory changes occur in one atomic transaction.
+
+Preserve historical ticket prices using Decimal and PostgreSQL NUMERIC.
+
+Prevent duplicate event codes, invalid ticket quantities, overbooking, unauthorized cancellations and repeated cancellations.
+
+Implement a professional responsive customer dashboard, My Bookings page and administrator event management interface.
+
+Follow genuine Red-Green-Refactor TDD for new behavior and bug fixes.
+
+Execute failing tests before implementing new behavior. Confirm they fail for the expected reason.
+
+Never fabricate, backdate or reconstruct false TDD commits.
+
+Add the mandatory AI co-authorship trailers to every applicable commit.
+
+Preserve all existing genuine development history.
+
+Use real PostgreSQL integration and concurrency tests with independent database sessions.
+
+Verify transaction rollback, historical price preservation, authorization and concurrent cancellation.
+
+Execute backend tests, frontend tests, coverage reporting, database migrations and production builds.
+
+Generate test reports only from actual execution output.
+
+Verify Docker Compose and GitHub Actions configuration.
+
+Document architectural decisions and any deviations from the original blueprint.
+
+Capture real application screenshots after functionality is verified.
+
+Maintain a comprehensive README with accurate setup instructions and the mandatory My AI Usage section.
+
+Preserve every AI conversation used for the assessment in the root prompts/ directory, exactly as exported or saved, or as public share links.
+
+Do not summarize, rewrite, convert or fabricate AI conversation history. Only apply redactions permitted by the official assessment.
+
+Never commit credentials, access tokens or private environment files.
+
+Do not copy implementation code from other candidates or repositories.
+
+Clearly report actual test results, unresolved defects, unverified functionality and known limitations.
+
+Prioritize mandatory assessment compliance over optional enhancements.
+
+Finish with a requirement-by-requirement verification report referencing actual files, tests and execution evidence.
+
+If the repository already contains an implementation, perform a gap analysis and improve the existing project rather than unnecessarily rebuilding it.
+
+Do not claim completion until the relevant functionality has been implemented and verified. Do not invent coverage percentages, successful test runs, deployment results or commit history.
+
+The objective is to demonstrate responsible AI-assisted software craftsmanship, not merely generate a large amount of code.
+
+26. Recommended execution priorities
+Priority
+
+Work
+
+Importance
+
+P0
+
+All eleven mandatory REST endpoints
+
+Essential
+
+P0
+
+Authentication and authorization
+
+Essential
+
+P0
+
+All mandatory business rules
+
+Essential
+
+P0
+
+Required customer and admin frontend
+
+Essential
+
+P0
+
+Genuine TDD history and meaningful tests
+
+Essential
+
+P0
+
+AI co-authorship and raw conversation history
+
+Essential
+
+P0
+
+README, screenshots and actual test report
+
+Essential
+
+P1
+
+PostgreSQL locking and concurrency verification
+
+High technical value
+
+P1
+
+Atomic rollback and security tests
+
+High technical value
+
+P1
+
+Docker and CI
+
+Reproducibility
+
+P1
+
+Responsive design polish
+
+User experience
+
+P2
+
+Live deployment
+
+Optional brownie points
+
+P2
+
+Additional analytics and animations
+
+Optional
+
+Final assessment of the proposed approach
+EventSphere is a suitable project for demonstrating the skills Incubyte explicitly evaluates in this assessment.
+
+Its strongest technical elements should be:
+
+Correct ticket inventory management under concurrent requests.
+
+Atomic booking and cancellation transactions.
+
+Historical price preservation.
+
+Clean and testable application architecture.
+
+Meaningful Red-Green-Refactor development.
+
+Transparent and responsible AI usage.
+
+The proposed architecture deliberately avoids unnecessary complexity while addressing the complete official functional requirements.
+
+Verification status: This conversation provides the implementation blueprint only. No repository, source code, test suite, deployment or Git history has been inspected or verified here. The separate Job Description PDF was not available. Decisions such as soft deletion, INR currency, strict integer validation, token lifetime and PostgreSQL locking are proposed engineering choices rather than additional Incubyte mandates.
+
+Preserve this complete conversation as one of your AI planning sessions, together with all earlier and subsequent sessions actually used for the assessment.
+
+Thanks bro for guide me each and every stage
+You're welcome, bro! ❤️
+
+For EventSphere, focus on three things above everything else: correct functionality, genuine TDD, and complete AI transparency. These are particularly important for Incubyte.
+
+You can now share this conversation with Google Antigravity as your consolidated implementation blueprint.
+
+Before submission, make sure you understand the code, architecture, database transactions and concurrency handling well enough to explain them independently during the interview.
+
+Also, remember to include this conversation alongside all your earlier AI sessions in the prompts/ directory.
+
+Whenever you're ready, send me your implementation, GitHub repository or test results for a final assessment review.
+
+All the best for your Incubyte selection, Shiva! 🚀
+
+
+
+
+
+⋮⋮⋮⋮⋮⋮⋮⋮
