@@ -29,7 +29,10 @@ export function AuthPage() {
         showToast('Account created! Start exploring upcoming events.', 'success')
       }
     } catch (err) {
-      const msg = err instanceof ApiError ? err.message : 'Authentication failed.'
+      const msg =
+        err instanceof ApiError
+          ? err.message
+          : 'Unable to reach the EventSphere API server. Please ensure the backend is running.'
       setError(msg)
     } finally {
       setSubmitting(false)
