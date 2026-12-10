@@ -35,7 +35,7 @@ describe('AuthPage', () => {
     renderAuth(loginMock)
 
     await user.type(screen.getByLabelText(/email address/i), 'shiva@example.com')
-    await user.type(screen.getByLabelText(/password/i), 'Password@123')
+    await user.type(screen.getByLabelText(/^password$/i), 'Password@123')
     await user.click(screen.getByRole('button', { name: /sign in/i }))
 
     await waitFor(() => {
@@ -51,7 +51,7 @@ describe('AuthPage', () => {
     await user.click(screen.getByRole('button', { name: /create account/i }))
     await user.type(screen.getByLabelText(/full name/i), 'Shiva Singh')
     await user.type(screen.getByLabelText(/email address/i), 'shiva@example.com')
-    await user.type(screen.getByLabelText(/password/i), 'Password@123')
+    await user.type(screen.getByLabelText(/^password$/i), 'Password@123')
     await user.click(screen.getByRole('button', { name: /create my account/i }))
 
     await waitFor(() => {
